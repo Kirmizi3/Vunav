@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070a">
+<meta name="description" content="VUnav Android için internet tabanlı GPS navigasyon sistemi.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>VUnav | Kristal HUD Navigasyon</title>
+<style>
+:root{color-scheme:dark;--bg:#05070a;--panel:#0d1117;--line:#30363d;--muted:#a0aab5;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;height:100dvh;background:var(--bg);color:var(--white);overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;user-select:none}
+button,input{font:inherit}
+button{touch-action:manipulation}
+#system-lock-screen{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);padding:28px;align-items:center;justify-content:center;text-align:center;flex-direction:column}
+#system-lock-screen h2{font-size:1.45rem;margin-bottom:12px}
+#system-lock-screen p{color:var(--muted);line-height:1.55}
+.page{display:none;flex-direction:column;height:100%;min-height:0;padding:18px;padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(18px,env(safe-area-inset-bottom));gap:10px}
+.page.active{display:flex}
+h1{text-align:center;font-size:1.35rem;text-shadow:0 0 12px #ffffff66}
+.subtitle{text-align:center;color:var(--muted);font-size:.82rem;margin-top:-5px}
+.net-badge{align-self:center;border:1px solid #fff;border-radius:20px;padding:4px 12px;font-size:.73rem}
+.form-group{position:relative;margin-bottom:12px}
+label{display:block;color:var(--muted);font-size:.76rem;letter-spacing:.5px;margin-bottom:6px}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#fff;box-shadow:0 0 10px #ffffff40}
+.suggestions-list{display:none;position:absolute;top:100%;left:0;right:0;max-height:190px;overflow:auto;background:#161b22;border:1px solid #444c56;border-radius:8px;z-index:1000}
+.suggestion-item{padding:12px;border-bottom:1px solid #2d333b;font-size:.88rem;line-height:1.35}
+.suggestion-item:last-child{border-bottom:0}
+.btn{width:100%;padding:14px;border:0;border-radius:10px;font-size:1rem;font-weight:700;margin-top:7px;cursor:pointer}
+.btn-gps,.btn-back{background:#161b22;color:#fff;border:1px solid #fff}
+.btn-start,.btn-hud{background:#fff;color:#000;box-shadow:0 0 15px #ffffff55}
+.btn-install{display:block;background:#1f6feb;color:#fff}
+#status-msg{min-height:22px;text-align:center;color:#fff;font-size:.84rem;line-height:1.35}
+.small-note{text-align:center;color:#8b949e;font-size:.72rem;line-height:1.4}
+.page-content{overflow:auto;min-height:0}
+.nav-container{height:100%;min-height:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;gap:12px}
+.top-bar{display:flex;justify-content:space-between;gap:8px;color:var(--muted);border-bottom:1px solid #21262d;padding-bottom:9px;font-size:.9rem}
+.top-bar b{color:#fff}
+.arrow-box{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.crystal-svg-large{width:min(54vw,240px);height:min(32vh,240px);fill:#fff;filter:drop-shadow(0 0 22px #ffffffdd)}
+.distance-next{font-size:clamp(3rem,15vw,4.2rem);font-weight:800;margin-top:12px;text-shadow:0 0 15px #ffffff80}
+.bottom-stats{display:flex;justify-content:space-around;gap:8px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px}
+.stat-box span{display:block;font-size:.75rem;color:var(--muted)}
+.stat-box strong{font-size:1.25rem}
+#page3{background:#000;padding:8px}
+.hud-mirror-grid{transform:scaleX(-1);display:flex;flex-direction:row;width:100%;height:100%;min-height:0;border:2px solid #ffffff59;border-radius:14px;overflow:hidden}
+.hud-left-main{flex:3;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border-right:2px solid #ffffff59;padding:8px}
+.hud-svg-main{width:min(42vw,195px);height:min(35vh,195px);fill:#fff;filter:drop-shadow(0 0 22px #fffffff2)}
+.hud-left-main .main-dist{font-size:clamp(2.6rem,12vw,3.8rem);font-weight:800;margin-top:10px;text-shadow:0 0 16px #ffffffcc}
+.hud-right-column{flex:2;min-width:0;display:flex;flex-direction:column;height:100%}
+.hud-right-top,.hud-right-bottom{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5px}
+.hud-right-top{border-bottom:2px solid #ffffff59}
+.hud-svg-next{width:min(22vw,85px);height:min(18vh,85px);fill:#fff;filter:drop-shadow(0 0 12px #ffffffd9)}
+.next-dist-only{font-size:clamp(1.2rem,5vw,1.65rem);font-weight:700;margin-top:6px}
+.speed-limit-circle{width:min(27vw,112px);height:min(27vw,112px);min-width:72px;min-height:72px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 16px #ffffffbf,inset 0 0 10px #ffffff73;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.speed-limit-val{font-size:clamp(1.5rem,8vw,2.2rem);font-weight:800;line-height:1}
+.speed-limit-sub{font-size:.58rem;letter-spacing:.4px;color:#ddd;margin-top:3px}
+.hud-exit-btn{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:1001;background:#ffffff26;border:1px solid #fff;color:#fff;padding:7px 12px;border-radius:6px;font-size:.8rem}
+.hud-exit-btn:active,.btn:active{opacity:.75}
+#page2-limit{font-weight:700}
+.hidden{display:none!important}
+@media (orientation:landscape){.page{padding:10px}.crystal-svg-large{height:36vh}.hud-svg-main{height:42vh}}
+/* VUnav arayüz iyileştirmeleri */
+#page1{background:radial-gradient(ellipse at 50% 0%,#1b2635 0%,#090d14 42%,#030507 100%);}
+#page1 .page-content{width:100%;max-width:620px;margin:0 auto;padding:clamp(12px,3vw,24px);border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(155deg,#111a26eF,#080c12f2);box-shadow:0 18px 55px #000b,inset 0 1px #ffffff12;}
+#page1 h1{font-size:clamp(1.45rem,5vw,2rem);letter-spacing:.3px;margin:4px 0 6px;}
+#page1 .subtitle{margin-bottom:14px;font-size:.9rem;}
+#page1 .net-badge{background:#ffffff0b;border-color:#ffffff55;margin-bottom:18px;padding:7px 14px;}
+#page1 .form-group{margin-bottom:14px;}
+#page1 label{font-size:.72rem;font-weight:800;letter-spacing:1px;color:#c5d0dc;}
+#page1 input{min-height:54px;border-radius:13px;background:#070b11;border-color:#ffffff25;}
+#page1 .btn{min-height:52px;border-radius:13px;letter-spacing:.15px;}
+#page1 .btn-start{background:linear-gradient(110deg,#fff,#cbd8e8);box-shadow:0 7px 24px #ffffff22;}
+#page1 .btn-gps{background:#ffffff0c;border-color:#ffffff40;}
+#page1 .small-note{color:#9aa8b8;}
+/* HUD: ana yön oku ekranın sol 2/3 bölümünü kaplar. */
+.hud-mirror-grid{transform:none;display:flex;flex-direction:row;align-items:stretch;height:100%;padding-top:38px;gap:0;}
+.hud-left-main{flex:0 0 66.666%;width:66.666%;min-width:0;padding:4px 8px;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+#hud-main-arrow-container{width:100%;height:calc(100% - 105px);min-height:0;display:flex;align-items:center;justify-content:center;}
+.hud-svg-main{display:block;width:100%;height:100%;max-width:none;max-height:none;fill:#fff;filter:drop-shadow(0 0 28px #ffffff);}
+.hud-left-main .main-dist{flex:0 0 auto;font-size:clamp(3.6rem,11vw,8.5rem);line-height:.98;font-weight:900;margin-top:2px;white-space:nowrap;text-shadow:0 0 20px #ffffff;}
+.hud-right-column{flex:0 0 33.333%;width:33.333%;min-width:0;height:100%;display:flex;flex-direction:column;}
+.hud-right-top,.hud-right-bottom{flex:1 1 50%;min-height:0;padding:3px;overflow:hidden;}
+#hud-next-arrow-container{width:100%;height:calc(100% - 58px);min-height:0;display:flex;align-items:center;justify-content:center;}
+.hud-svg-next{display:block;width:100%;height:100%;max-width:none;max-height:none;fill:#fff;filter:drop-shadow(0 0 20px #ffffff);}
+.next-dist-only{font-size:clamp(1.8rem,5vw,3.8rem);font-weight:900;line-height:1;margin-top:1px;white-space:nowrap;text-shadow:0 0 12px #fff;}
+.speed-limit-circle{width:min(29vw,31vh,250px);height:min(29vw,31vh,250px);min-width:90px;min-height:90px;max-width:95%;max-height:90%;border-width:8px;flex:0 1 auto;}
+.speed-limit-val{font-size:clamp(2.7rem,8vw,5.5rem);font-weight:900;}
+.speed-limit-sub{font-size:clamp(.75rem,1.8vw,1.1rem);font-weight:800;}
+.hud-right-bottom .small-note{font-size:clamp(.65rem,1.7vw,1rem);font-weight:800;margin-top:4px!important;}
+.hud-controls{position:fixed;z-index:1100;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;}
+.hud-control{pointer-events:auto;color:#fff;background:#05070ad9;border:1px solid #ffffff70;border-radius:9px;padding:8px 12px;font-size:.78rem;font-weight:800;backdrop-filter:blur(8px);}
+.hud-control.home{width:38px;height:36px;padding:0;font-size:1.35rem;}
+.hud-control.fullscreen{margin-left:auto;margin-right:8px;}
+#page3 .hud-mirror-grid{padding-top:35px;}
+#page2 .btn{min-height:46px;}
+@media (orientation:landscape){#hud-main-arrow-container{height:calc(100% - 115px)}.hud-left-main .main-dist{font-size:clamp(4rem,10vw,8rem)}.hud-svg-next{width:100%;height:100%}.speed-limit-circle{width:min(32vh,25vw,250px);height:min(32vh,25vw,250px)}}
+@media (max-width:380px){#page1 .page-content{padding:12px}.hud-control{padding:7px 9px}.hud-control.home{width:34px;height:34px}}
+
+/* Android tablet uyumu */
+@media (min-width:700px) {
+  #page1 .page-content{max-width:900px;padding:clamp(24px,3vw,42px);}
+  #page1 h1{font-size:clamp(2rem,3vw,2.8rem);}
+  #page1 input{min-height:64px;font-size:1.15rem;}
+  #page1 .btn{min-height:64px;font-size:1.12rem;}
+  #page1 label{font-size:.9rem;}
+  .hud-control{font-size:1rem;padding:11px 16px;}
+  .hud-control.home{width:48px;height:46px;font-size:1.65rem;}
+}
+@media (min-width:700px) and (orientation:landscape) {
+  #page3{padding:12px;}
+  .hud-mirror-grid{border-width:3px;border-radius:18px;padding-top:44px;}
+  #page3 .hud-mirror-grid{padding-top:44px;}
+  .hud-left-main{padding:8px 18px;}
+  #hud-main-arrow-container{height:calc(100% - 135px);}
+  .hud-left-main .main-dist{font-size:clamp(6rem,9vw,11rem);}
+  .hud-right-top,.hud-right-bottom{padding:10px;}
+  #hud-next-arrow-container{height:calc(100% - 76px);}
+  .next-dist-only{font-size:clamp(2.6rem,4vw,5rem);}
+  .speed-limit-circle{width:min(34vh,23vw,300px);height:min(34vh,23vw,300px);border-width:10px;}
+  .speed-limit-val{font-size:clamp(3.5rem,6vw,6.5rem);}
+  .speed-limit-sub{font-size:1rem;}
+}
+@media (min-width:700px) and (orientation:portrait) {
+  #page1 .page-content{max-width:760px;}
+  #hud-main-arrow-container{height:calc(100% - 130px);}
+  .hud-left-main .main-dist{font-size:clamp(5rem,9vw,9rem);}
+  .hud-svg-next{max-width:100%;}
+  .speed-limit-circle{width:min(30vw,22vh,260px);height:min(30vw,22vh,260px);}
+}
+
+/* İlk sayfa Mazda fotoğrafı: beyaz görsel alanını kenardan kenara doldurur */
+#mazda-showcase{width:100%;max-width:900px;height:clamp(230px,58vw,390px);margin:0 auto 14px;padding:0;background:#fff;border:1px solid #ffffff55;border-radius:18px;overflow:hidden;box-shadow:0 10px 34px #0005;flex:0 0 auto;}
+#mazda-showcase img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%;background:#fff;}
+#page1 .page-content{overflow-y:auto;max-height:calc(100dvh - 26px);}
+@media (min-width:700px){#mazda-showcase{height:clamp(300px,38vw,460px);max-width:900px}}
+@media (max-width:420px){#mazda-showcase{height:clamp(220px,62vw,290px);border-radius:14px}}
+
+
+/* 2. sayfa: imleç alanı maksimum, üç kontrol alt sırada */
+#page2{padding:10px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom));}
+#page2 .nav-container{height:100%;width:100%;min-height:0;gap:8px;justify-content:space-between;}
+#page2 .top-bar{flex:0 0 auto;padding:5px 4px 8px;font-size:clamp(.78rem,2.6vw,1rem);}
+#page2 .arrow-box{position:relative;flex:1 1 0;min-height:0;width:100%;gap:0;justify-content:stretch;overflow:hidden;}
+#nav-arrow-container{position:relative;flex:1 1 0;width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;isolation:isolate;}
+#nav-arrow-container .crystal-svg-large{display:block;width:100%;height:100%;max-width:none;max-height:none;fill:#fff;filter:drop-shadow(0 0 24px #fff) drop-shadow(0 0 48px #ffffffa6);}
+#page2 .distance-next{flex:0 0 auto;font-size:clamp(2.4rem,10vw,5.8rem);line-height:1;font-weight:900;margin:0 0 4px;text-shadow:0 0 18px #ffffffb8;white-space:nowrap;}
+#page2 .bottom-stats{flex:0 0 auto;padding:7px 10px;min-height:48px;align-items:center;}
+#page2 .stat-box{text-align:center;flex:1;min-width:0;}
+#page2 .stat-box span{font-size:clamp(.58rem,2vw,.78rem);}
+#page2 .stat-box strong{font-size:clamp(1rem,4vw,1.35rem);white-space:nowrap;}
+#page2 .nav-controls{flex:0 0 auto;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:1px;}
+#page2 .nav-controls .btn{width:100%;min-width:0;min-height:44px;height:clamp(44px,7vh,58px);margin:0;padding:5px 3px;border-radius:10px;font-size:clamp(.68rem,2.5vw,.9rem);line-height:1.1;white-space:nowrap;}
+#page2 #status-msg-nav{flex:0 0 auto;min-height:14px;font-size:.68rem;line-height:1.1;margin:0;}
+/* Her iki ana yön imlecinde de aynı yumuşak beyaz ışık halesi */
+#nav-arrow-container::before,#hud-main-arrow-container::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:calc(100% - 24px);height:calc(100% - 24px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,#ffffff38 0%,#ffffff18 34%,#ffffff08 55%,transparent 72%);filter:blur(9px);pointer-events:none;animation:mainMarkerAura 2.8s ease-in-out infinite;}
+#nav-arrow-container .crystal-svg-large,#hud-main-arrow-container .hud-svg-main{animation:mainMarkerGlow 2.8s ease-in-out infinite;}
+@keyframes mainMarkerAura{0%,100%{opacity:.42;transform:translate(-50%,-50%) scale(.94)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.035)}}
+@keyframes mainMarkerGlow{0%,100%{filter:drop-shadow(0 0 12px #fff) drop-shadow(0 0 22px #ffffff66)}50%{filter:drop-shadow(0 0 22px #fff) drop-shadow(0 0 42px #ffffffd9)}}
+@media (orientation:landscape){
+ #page2{padding:7px;padding-top:max(7px,env(safe-area-inset-top));}
+ #page2 .nav-container{gap:5px;}
+ #page2 .top-bar{padding:2px 4px 5px;}
+ #page2 .bottom-stats{min-height:40px;padding:4px 8px;}
+ #page2 .nav-controls .btn{height:clamp(38px,8vh,48px);min-height:38px;}
+ #page2 #status-msg-nav{min-height:10px;}
+}
+@media (max-width:360px){
+ #page2 .nav-controls{gap:5px;}
+ #page2 .nav-controls .btn{font-size:.64rem;padding-inline:1px;}
+}
+@media (prefers-reduced-motion:reduce){
+ #nav-arrow-container::before,#hud-main-arrow-container::before,
+ #nav-arrow-container .crystal-svg-large,#hud-main-arrow-container .hud-svg-main{animation:none!important;}
+}
+
+
+/* VUnav reference-led redesign: deep black cockpit, electric green labels, oversized white guidance. */
+:root{--bg:#03060b;--panel:#0b111c;--line:#283343;--muted:#aab6c5;--green:#39e75b;--blue:#36a9ff}
+body{background:#03060b;color:#f8fbff}
+#page1{padding:0!important;background:radial-gradient(ellipse at 50% 0%,#172b43 0%,#08111e 42%,#03060b 100%);overflow-y:auto}
+#page1 .landing-shell{width:min(100%,760px);min-height:100%;margin:auto;padding:max(14px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.brand-head{text-align:center;padding:3px 0 0}.brand-mark{font-size:clamp(2rem,7vw,3rem);font-weight:900;letter-spacing:-2px;line-height:1}.brand-mark span{color:#39aaff}.brand-subtitle{font-size:.8rem;letter-spacing:2.5px;color:#c7d6e8;margin-top:3px;font-weight:700}
+.network-pill{display:inline-flex;margin-top:9px;padding:5px 12px;border:1px solid #ffffff30;border-radius:30px;background:#ffffff0b;color:#cbd7e5;font-size:.7rem}
+#mazda-showcase{width:100%;height:clamp(175px,35vh,330px);max-width:none;margin:0;padding:0;border:1px solid #ffffff24;border-radius:17px;background:#fff;overflow:hidden;box-shadow:0 12px 35px #0008;flex:none}
+#mazda-showcase img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 55%}
+.route-card{background:linear-gradient(145deg,#111c2aef,#080e18f7);border:1px solid #ffffff2a;border-radius:18px;padding:15px;box-shadow:0 12px 34px #0008}
+.route-card-title{font-size:.78rem;letter-spacing:1.5px;color:#dce7f4;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:8px}.title-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+#page1 .form-group{margin:0 0 10px;position:relative}#page1 label{font-size:.69rem;letter-spacing:1px;font-weight:900;margin:0 0 5px 3px;color:#57c7ff}
+#page1 .end-field label{color:#53ec68}.field-wrap{display:flex;align-items:center;gap:8px;border:1px solid #ffffff32;background:#060c15;border-radius:11px;padding:0 9px;min-height:53px}.field-pin{font-size:1.15rem;line-height:1}.blue-pin{color:#36aaff}.green-pin{color:#35e65a}#page1 .field-wrap input{min-width:0;flex:1;padding:10px 0;background:transparent;border:0;box-shadow:none;font-size:16px;min-height:48px}.field-action{border:0;background:transparent;color:#e5f1ff;font-size:1.65rem;line-height:1;padding:3px 5px}.field-end-icon{font-size:1.4rem;color:#d8e6f5;padding:0 5px}
+#page1 .btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:8px 0 0;border-radius:11px;min-height:54px;padding:9px 14px;text-align:left}.gps-wide{background:#111c2a!important;border:1px solid #ffffff30!important;color:#eaf3ff!important;box-shadow:none!important}.gps-symbol{font-size:1.8rem;color:#39aaff}.gps-wide span:last-child,.btn-start span:last-child{display:flex;flex-direction:column;gap:2px}.gps-wide b,.btn-start b{font-size:.83rem;letter-spacing:.3px}.gps-wide small,.btn-start small{font-size:.68rem;font-weight:500;opacity:.85}.btn-start{background:linear-gradient(110deg,#16c832,#28e34b)!important;color:#fff!important;box-shadow:0 5px 22px #17d33b44!important}.start-symbol{font-size:1.7rem}
+.landing-actions{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #ffffff25;border-radius:12px;background:#080e18;overflow:hidden}.landing-actions button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 4px;border:0;border-right:1px solid #ffffff1b;background:transparent;color:#e7eff9}.landing-actions button:last-child{border:0}.landing-actions span{font-size:1.45rem;color:#c8d8eb}.landing-actions b{font-size:.62rem;letter-spacing:.5px}
+#status-msg{min-height:0;font-size:.75rem;color:#e6edf7}.landing-foot{display:flex;align-items:center;justify-content:center;gap:7px;color:#aab8c9;font-size:.68rem;text-align:center;padding-bottom:2px}.landing-foot span{font-size:1rem}
+/* Navigation page: the turn arrow owns almost all available space. */
+#page2{padding:8px!important;gap:6px;background:#03060b}.nav-container{gap:6px!important}.top-bar{padding:5px 10px;border:1px solid #ffffff25;border-radius:10px;background:#0b111c;font-size:.8rem}.arrow-box{position:relative;flex:1;min-height:0;border:1px solid #ffffff28;border-radius:16px;background:radial-gradient(ellipse at center,#101a29,#03060b 70%);overflow:hidden}.crystal-svg-large{width:min(83vw,70vh,620px)!important;height:min(67vh,620px)!important;max-width:100%;max-height:100%;fill:#fff;filter:drop-shadow(0 0 22px #fff)}.distance-next{font-size:clamp(3.2rem,17vw,8rem)!important;margin-top:0!important;line-height:1}.bottom-stats{padding:8px 10px!important;background:#0b111c!important;border-color:#ffffff25!important}.stat-box{text-align:center}.stat-box strong{font-size:clamp(1rem,4vw,1.5rem)}.nav-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:0}.nav-controls .btn{margin:0!important;min-height:43px!important;padding:7px 4px!important;font-size:.78rem!important}.nav-controls .btn-hud{background:var(--green)!important;color:#031006!important;box-shadow:none!important}.nav-controls .btn-back{background:#111c2a!important;border-color:#ffffff35!important;color:#fff!important}
+/* HUD composition matches the supplied reference: 2/3 primary arrow, 1/3 next turn and speed limit. */
+#page3{padding:8px!important;gap:7px;background:#000}.hud-controls{top:max(7px,env(safe-area-inset-top));left:8px;right:8px;gap:5px}.hud-control{background:#070b12eF;border-color:#ffffff50;font-size:.68rem;padding:7px 10px}.hud-control.home{width:34px;height:32px;font-size:1.25rem}.hud-control.mirror{white-space:nowrap}.hud-control.mirror[aria-pressed="true"]{background:#16c832!important;border-color:#16c832!important;color:#031006!important}.hud-mirror-grid{height:auto!important;flex:1;min-height:0;padding-top:37px!important;border:2px solid #ffffff55;border-radius:18px;background:#000;overflow:hidden;transform-origin:center center}.hud-mirror-grid.mirror-mode{transform:scaleX(-1)}
+.hud-left-main{flex:0 0 66.666%!important;width:66.666%!important;border-right:2px solid #ffffff55!important;position:relative;gap:0;padding:8px!important}.hud-main-caption,.hud-green-caption{font-size:clamp(.65rem,2.1vw,1.05rem);font-weight:900;letter-spacing:1px;color:var(--green);text-align:center}.hud-main-caption{position:absolute;top:7px;left:0;right:0}.hud-left-main #hud-main-arrow-container{width:100%;height:68%;min-height:0;display:flex;align-items:center;justify-content:center}.hud-svg-main{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;fill:#fff;filter:drop-shadow(0 0 25px #fff)}.hud-left-main .main-dist{font-size:clamp(3.8rem,13vw,9rem)!important;line-height:.95;margin:0!important;font-weight:900}.hud-main-hint,.hud-next-hint{font-size:clamp(.62rem,1.8vw,.9rem);color:#f5dc70;font-weight:800;letter-spacing:.8px;margin-top:4px}
+.hud-right-column{flex:0 0 33.333%!important;width:33.333%!important}.hud-right-top,.hud-right-bottom{padding:7px!important;gap:4px}.hud-right-top{border-bottom:2px solid #ffffff55!important}.hud-right-top #hud-next-arrow-container{width:100%;height:58%;min-height:0;display:flex;align-items:center;justify-content:center}.hud-svg-next{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;fill:#fff;filter:drop-shadow(0 0 18px #fff)}.next-dist-only{font-size:clamp(1.45rem,5vw,3.2rem)!important;font-weight:900;margin:0!important;line-height:1}.hud-next-hint{color:#fff;font-weight:600}.hud-right-bottom{justify-content:center}.speed-limit-circle{width:min(25vw,25vh,220px)!important;height:min(25vw,25vh,220px)!important;min-width:70px!important;min-height:70px!important;border:8px solid #d71920!important;background:#fff;color:#050505;box-shadow:none!important}.speed-limit-val{font-size:clamp(2rem,7vw,5rem)!important;color:#050505}.speed-limit-sub{font-size:clamp(.6rem,1.5vw,.95rem)!important;color:#050505;font-weight:900}.hud-right-bottom .small-note{color:#fff!important;font-size:.7rem;font-weight:800}
+.hud-data-strip{display:grid;grid-template-columns:1fr 1.4fr 1.4fr auto auto;align-items:center;min-height:66px;border:1px solid #ffffff50;border-radius:12px;background:#050505;overflow:hidden}.hud-data-strip>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid #ffffff30;padding:5px}.hud-data-strip span{font-size:clamp(.58rem,1.5vw,.82rem);font-weight:900;color:var(--green)}.hud-data-strip strong{font-size:clamp(.78rem,2.5vw,1.3rem);color:#fff}.hud-audio,.hud-more{height:100%;min-width:42px;border:0;border-right:1px solid #ffffff30;background:transparent;color:#fff;font-size:1.3rem}.hud-more{border:0}
+@media (orientation:landscape){#page1 .landing-shell{max-width:1050px;display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);grid-template-rows:auto 1fr auto auto;align-content:center;gap:10px 16px}.brand-head{grid-column:1;grid-row:1}.brand-head .network-pill{margin-top:5px}#mazda-showcase{grid-column:1;grid-row:2/4;height:clamp(210px,45vh,390px)}.route-card{grid-column:2;grid-row:1/3;align-self:center}.landing-actions{grid-column:2;grid-row:3}.landing-foot,#status-msg{grid-column:1/3}.hud-data-strip{min-height:58px}.hud-left-main #hud-main-arrow-container{height:70%}}
+@media (max-width:430px){#page1 .landing-shell{padding-left:12px;padding-right:12px;gap:9px}#mazda-showcase{height:clamp(155px,27vh,225px)}.route-card{padding:12px}.field-wrap{min-height:49px}.landing-actions button{padding:7px 2px}.hud-data-strip{min-height:58px}.hud-data-strip>div{padding:3px}.hud-audio,.hud-more{min-width:32px}}
+@media (min-width:700px) and (orientation:landscape){#page3{padding:12px!important}.hud-mirror-grid{border-radius:22px}.hud-left-main .main-dist{font-size:clamp(6rem,10vw,11rem)!important}.hud-data-strip{min-height:78px}}
+
+
+/* Responsive home layout: portrait and landscape are reflowed by CSS orientation.
+   The car and route form share a common grid, so rotation cannot leave them offset. */
+#page1{min-height:100dvh;min-height:100svh;overflow-x:hidden;overflow-y:auto}
+#page1 .landing-shell{
+  box-sizing:border-box;
+  width:min(100%,760px);
+  min-height:100dvh;
+  min-height:100svh;
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:
+    "brand"
+    "car"
+    "form"
+    "actions"
+    "status"
+    "foot";
+  grid-template-rows:auto auto auto auto auto auto;
+  align-content:start;
+  align-items:stretch;
+  gap:clamp(9px,2.2vw,14px);
+}
+#page1 .brand-head{grid-area:brand;min-width:0}
+#page1 #mazda-showcase{
+  grid-area:car;
+  box-sizing:border-box;
+  width:100%;
+  height:clamp(180px,30dvh,320px);
+  min-height:0;
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#fff;
+}
+#page1 #mazda-showcase img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+#page1 .route-card{grid-area:form;min-width:0;box-sizing:border-box}
+#page1 .landing-actions{grid-area:actions}
+#page1 #status-msg{grid-area:status}
+#page1 .landing-foot{grid-area:foot;margin:0}
+@media (orientation:landscape) and (min-width:560px){
+  #page1 .landing-shell{
+    width:min(100%,1180px);
+    min-height:100dvh;
+    min-height:100svh;
+    padding:
+      max(10px,env(safe-area-inset-top))
+      max(16px,env(safe-area-inset-right))
+      max(9px,env(safe-area-inset-bottom))
+      max(16px,env(safe-area-inset-left));
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:
+      "brand form"
+      "car form"
+      "actions actions"
+      "status status"
+      "foot foot";
+    grid-template-rows:auto minmax(150px,1fr) auto auto auto;
+    align-content:stretch;
+    gap:clamp(7px,1.5vh,13px) clamp(12px,2vw,22px);
+  }
+  #page1 .brand-head{align-self:end}
+  #page1 #mazda-showcase{
+    height:100%;
+    min-height:150px;
+    align-self:stretch;
+  }
+  #page1 .route-card{
+    height:100%;
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(12px,2vh,20px);
+  }
+  #page1 .route-card-title{margin-bottom:clamp(6px,1.2vh,12px)}
+  #page1 .form-group{margin-bottom:clamp(5px,1vh,10px)}
+  #page1 .field-wrap{min-height:clamp(43px,7vh,56px)}
+  #page1 .btn{min-height:clamp(43px,7vh,56px);margin-top:clamp(5px,1vh,9px)}
+  #page1 .landing-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:430px){
+  #page1 .landing-shell{gap:6px 12px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom))}
+  #page1 .brand-mark{font-size:clamp(1.45rem,5vh,2.1rem)}
+  #page1 .brand-subtitle{font-size:.65rem;margin-top:1px}
+  #page1 .network-pill{margin-top:3px;padding:3px 8px}
+  #page1 .route-card{padding:8px 11px}
+  #page1 .route-card-title{font-size:.68rem;margin-bottom:4px}
+  #page1 label{font-size:.62rem}
+  #page1 .field-wrap{min-height:37px}
+  #page1 .field-wrap input{min-height:35px}
+  #page1 .btn{min-height:37px;padding:5px 9px}
+  #page1 .gps-symbol,#page1 .start-symbol{font-size:1.2rem}
+  #page1 .gps-wide b,#page1 .btn-start b{font-size:.72rem}
+  #page1 .gps-wide small,#page1 .btn-start small{font-size:.6rem}
+  #page1 .landing-actions button{padding:5px 3px}
+}
+@media (orientation:portrait){
+  #page1 .landing-shell{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "car" "form" "actions" "status" "foot"}
+  #page1 #mazda-showcase{height:clamp(175px,30dvh,320px)}
+  #page1 .route-card{height:auto}
+}
+
+
+/* Mazda görseli: ekran yönüne ve kullanılabilir alana göre otomatik ölçeklenir. */
+#page1 #mazda-showcase{
+  width:100%;
+  min-width:0;
+  height:clamp(190px,38vw,340px);
+  aspect-ratio:4 / 3;
+  overflow:hidden;
+  background:#fff;
+}
+#page1 #mazda-showcase img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center 55%;
+}
+@media (orientation:portrait){
+  #page1 #mazda-showcase{
+    height:clamp(190px,42vw,340px);
+    max-height:38dvh;
+    aspect-ratio:4 / 3;
+  }
+}
+@media (orientation:landscape){
+  #page1 #mazda-showcase{
+    height:clamp(150px,43vh,390px);
+    max-height:48dvh;
+    aspect-ratio:16 / 10;
+  }
+}
+@media (orientation:landscape) and (max-height:430px){
+  #page1 #mazda-showcase{height:clamp(125px,39vh,210px);max-height:42dvh}
+}
+
+
+/* Professional vehicle-free landing hero */
+#page1 .landing-shell{gap:clamp(10px,2vh,17px)}
+#page1 #mazda-showcase.landing-hero{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+  width:100%;height:clamp(190px,32vh,330px);min-height:190px;max-width:none;margin:0;padding:clamp(17px,3.2vw,30px);
+  overflow:hidden;border:1px solid #6c91b733;border-radius:22px;
+  background:radial-gradient(ellipse at 78% 48%,#173b5b 0%,#101e31 37%,#0a111d 75%);
+  box-shadow:0 18px 48px #0008,inset 0 1px #ffffff18;flex:none;aspect-ratio:auto;
+}
+#page1 .hero-copy{position:relative;z-index:3;min-width:0}
+#page1 .hero-kicker{display:flex;align-items:center;gap:8px;color:#9eb8d4;font-size:clamp(.58rem,1.8vw,.72rem);font-weight:800;letter-spacing:1.5px;margin-bottom:clamp(9px,2vh,17px)}
+#page1 .hero-live-dot{width:7px;height:7px;border-radius:50%;background:#39e75b;box-shadow:0 0 12px #39e75b;flex:none}
+#page1 .hero-title{font-size:clamp(1.65rem,5.5vw,3.25rem);line-height:1.04;font-weight:900;letter-spacing:-1.5px;color:#f5f8fc;text-shadow:0 4px 22px #0007}
+#page1 .hero-title span{color:#55baff}
+#page1 .hero-description{max-width:390px;margin-top:clamp(8px,1.8vh,14px);color:#b4c3d5;font-size:clamp(.68rem,2vw,.9rem);line-height:1.5}
+#page1 .hero-capabilities{display:flex;flex-wrap:wrap;gap:7px;margin-top:clamp(12px,2.4vh,20px)}
+#page1 .hero-capability{display:flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid #ffffff1b;border-radius:8px;background:#ffffff0a;color:#dce9f7}
+#page1 .hero-capability span{color:#55baff;font-size:.95rem}#page1 .hero-capability b{font-size:clamp(.48rem,1.3vw,.61rem);letter-spacing:.35px;white-space:nowrap}
+#page1 .hero-visual{position:relative;align-self:stretch;min-width:0;overflow:hidden}
+#page1 .hero-glow{position:absolute;z-index:-1;border-radius:50%;filter:blur(35px);pointer-events:none}
+#page1 .hero-glow-one{width:190px;height:190px;right:4%;top:5%;background:#167fc044}
+#page1 .hero-glow-two{width:120px;height:120px;left:2%;bottom:-10%;background:#2859a044}
+#page1 .hero-orbit{position:absolute;border:1px solid #7ab8ee20;border-radius:50%;aspect-ratio:1;right:2%;top:50%;transform:translateY(-50%)}
+#page1 .orbit-a{width:min(95%,260px)}#page1 .orbit-b{width:min(72%,195px);right:13%;border-style:dashed}
+#page1 .hero-road{position:absolute;width:115%;height:112%;right:-12%;top:-5%;filter:drop-shadow(0 0 12px #39aaff30)}
+#page1 .hero-map-pin{position:absolute;right:34%;top:37%;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#54bdff,#1675c8);box-shadow:0 0 0 8px #39aaff18,0 8px 28px #0008;transform:rotate(-8deg)}
+#page1 .hero-map-pin span{font-size:1.5rem;color:white;transform:rotate(-35deg)}
+#page1 .hero-route-tag{position:absolute;right:0;bottom:8%;display:flex;flex-direction:column;gap:3px;padding:9px 12px;border:1px solid #ffffff25;border-radius:11px;background:#07111ddd;box-shadow:0 8px 25px #0006;backdrop-filter:blur(8px)}
+#page1 .hero-route-tag small{font-size:.52rem;color:#39e75b;font-weight:900;letter-spacing:1px}#page1 .hero-route-tag b{font-size:.76rem;color:#f5f8fc}#page1 .hero-route-tag span{font-size:.58rem;color:#9eb0c5}
+#page1 .hero-signal{position:absolute;left:2%;top:9%;display:flex;align-items:center;gap:4px;color:#9fb4ca;font-size:.52rem;font-weight:800;letter-spacing:.7px}
+#page1 .hero-signal i{width:3px;border-radius:4px;background:#39e75b;box-shadow:0 0 7px #39e75b}.hero-signal i:nth-child(1){height:7px}.hero-signal i:nth-child(2){height:11px}.hero-signal i:nth-child(3){height:15px;margin-right:4px}
+@media (orientation:landscape) and (min-width:560px){#page1 .landing-shell{grid-template-areas:"brand form" "car form" "actions actions" "status status" "foot foot"}#page1 #mazda-showcase.landing-hero{height:100%;min-height:190px;align-self:stretch}}
+@media (orientation:portrait){#page1 .landing-shell{grid-template-areas:"brand" "car" "form" "actions" "status" "foot"}#page1 #mazda-showcase.landing-hero{height:clamp(190px,29vh,300px);min-height:190px}}
+@media (max-width:430px){#page1 #mazda-showcase.landing-hero{padding:14px;grid-template-columns:1.1fr .9fr;border-radius:17px}#page1 .hero-title{font-size:clamp(1.55rem,7vw,2.1rem)}#page1 .hero-description{font-size:.66rem}#page1 .hero-capabilities{gap:4px}#page1 .hero-capability{padding:5px 6px}#page1 .hero-capability b{font-size:.46rem}#page1 .hero-map-pin{width:37px;height:37px;right:30%}#page1 .hero-route-tag{padding:7px 8px}}
+@media (orientation:landscape) and (max-height:430px){#page1 #mazda-showcase.landing-hero{min-height:145px;padding:10px 16px}#page1 .hero-title{font-size:clamp(1.35rem,5vh,2.1rem)}#page1 .hero-description{margin-top:5px;font-size:.62rem}#page1 .hero-capabilities{margin-top:7px}#page1 .hero-capability{padding:4px 6px}}
+
+/* HUD maximum-area layout: three readable navigation elements, no bottom data bar. */
+#page3{padding:0!important;gap:0!important;background:#000;overflow:hidden;}
+#page3 .hud-controls{top:max(6px,env(safe-area-inset-top));left:6px;right:6px;gap:5px;justify-content:flex-start;}
+#page3 .hud-control{min-height:34px;padding:6px 8px;font-size:clamp(.58rem,1.8vw,.82rem);border-radius:7px;white-space:nowrap;}
+#page3 .hud-control.home{width:34px;height:34px;min-width:34px;padding:0;font-size:1.2rem;}
+#page3 .hud-control.fullscreen{margin-left:auto;margin-right:0;width:36px;padding:0;}
+#page3 .hud-control.mirror,#page3 .hud-control.exit{width:36px;min-width:36px;padding:0;text-align:center;}
+#page3 .hud-control.mirror{margin-left:0;}
+#page3 .hud-control.hud-audio{min-width:34px;width:34px;padding:0;font-size:1.05rem;}
+#page3 .hud-control.exit{padding-left:7px;padding-right:7px;}
+#page3 .hud-mirror-grid{width:100%;height:100%!important;flex:1 1 auto;min-height:0;padding: max(48px,calc(env(safe-area-inset-top) + 44px)) 0 env(safe-area-inset-bottom)!important;gap:0;border:0;border-radius:0;background:#000;overflow:hidden;}
+#page3 .hud-left-main{flex:0 0 66.666%!important;width:66.666%;height:100%;min-width:0;padding:8px 5px!important;border-right:1px solid #ffffff55!important;gap:2px;}
+#page3 .hud-main-caption,#page3 .hud-green-caption{font-size:clamp(.62rem,2vw,1.05rem);line-height:1.15;letter-spacing:.5px;}
+#page3 .hud-main-caption{top:8px;}
+#page3 .hud-left-main #hud-main-arrow-container{width:100%;height:76%;min-height:0;flex:1 1 auto;}
+#page3 .hud-svg-main{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;}
+#page3 .hud-left-main .main-dist{flex:0 0 auto;font-size:clamp(2.7rem,13vw,9rem)!important;line-height:.95;margin:0!important;}
+#page3 .hud-main-hint{font-size:clamp(.55rem,1.7vw,.9rem);line-height:1.1;margin-top:3px;}
+#page3 .hud-right-column{flex:0 0 33.334%!important;width:33.334%;height:100%;min-width:0;}
+#page3 .hud-right-top,#page3 .hud-right-bottom{flex:1 1 50%;min-height:0;padding:5px 3px!important;gap:3px;overflow:hidden;}
+#page3 .hud-right-top{border-bottom:1px solid #ffffff55!important;}
+#page3 .hud-right-top #hud-next-arrow-container{width:100%;height:64%;min-height:0;flex:1 1 auto;}
+#page3 .hud-svg-next{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain;}
+#page3 .next-dist-only{font-size:clamp(1.25rem,5vw,3.8rem)!important;line-height:1;margin:0!important;}
+#page3 .hud-next-hint{font-size:clamp(.52rem,1.5vw,.82rem);line-height:1.1;margin-top:1px;}
+#page3 .hud-right-bottom{justify-content:center;}
+#page3 .speed-limit-circle{width:min(90%,38vh,320px)!important;height:min(90%,38vh,320px)!important;min-width:0!important;min-height:0!important;max-width:100%;max-height:85%;border-width:clamp(5px,1vw,10px)!important;flex:0 1 auto;}
+#page3 .speed-limit-val{font-size:clamp(2rem,7vw,6rem)!important;line-height:1;}
+#page3 .speed-limit-sub{font-size:clamp(.58rem,1.5vw,1rem)!important;}
+#page3 #hud-speed{font-size:clamp(.55rem,1.6vw,.9rem)!important;margin-top:2px;}
+#page3 .hud-mirror-grid.mirror-mode{transform:scaleX(-1);}
+@media (orientation:landscape){
+  #page3 .hud-mirror-grid{padding-top:max(43px,calc(env(safe-area-inset-top) + 40px))!important;padding-bottom:env(safe-area-inset-bottom)!important;}
+  #page3 .hud-left-main #hud-main-arrow-container{height:80%;}
+  #page3 .hud-left-main .main-dist{font-size:clamp(3.2rem,10vw,9rem)!important;}
+  #page3 .hud-right-top #hud-next-arrow-container{height:67%;}
+  #page3 .speed-limit-circle{width:min(82%,40vh,320px)!important;height:min(82%,40vh,320px)!important;}
+}
+@media (max-width:390px){
+  #page3 .hud-controls{left:4px;right:4px;gap:3px;}
+  #page3 .hud-control{padding-left:5px;padding-right:5px;font-size:.57rem;}
+  #page3 .hud-control.home{width:30px;height:32px;min-width:30px;}
+  #page3 .hud-control.hud-audio{width:30px;min-width:30px;}
+  #page3 .hud-mirror-grid{padding-top:max(45px,calc(env(safe-area-inset-top) + 42px))!important;padding-bottom:env(safe-area-inset-bottom)!important;}
+  #page3 .hud-left-main .main-dist{font-size:clamp(2.4rem,12vw,4.5rem)!important;}
+}
+@media (min-width:700px){
+  #page3 .hud-controls{left:10px;right:10px;gap:8px;}
+  #page3 .hud-control{min-height:42px;padding:8px 13px;font-size:.85rem;}
+  #page3 .hud-control.home{width:42px;height:42px;min-width:42px;}
+  #page3 .hud-control.hud-audio{width:42px;min-width:42px;}
+  #page3 .hud-mirror-grid{padding-top:max(58px,calc(env(safe-area-inset-top) + 52px))!important;padding-bottom:env(safe-area-inset-bottom)!important;}
+  #page3 .hud-left-main{padding:12px 16px!important;}
+  #page3 .hud-left-main .main-dist{font-size:clamp(5rem,9vw,11rem)!important;}
+  #page3 .next-dist-only{font-size:clamp(2rem,4vw,5rem)!important;}
+}
+
+
+
+/* HUD sade görünüm: mesafe küçük ve köşede, yön oku geniş ve ince çizgili. */
+#page3 .hud-left-main,#page3 .hud-right-top{position:relative;overflow:hidden;}
+#page3 .hud-main-caption,#page3 .hud-green-caption,#page3 .hud-main-hint,#page3 .hud-next-hint{display:none!important;}
+#page3 .hud-left-main{padding:2px!important;}
+#page3 .hud-left-main #hud-main-arrow-container{position:absolute;inset:5px 5px 25px 5px;width:auto!important;height:auto!important;flex:none!important;display:flex;align-items:center;justify-content:center;}
+#page3 .hud-right-top{padding:2px!important;}
+#page3 .hud-right-top #hud-next-arrow-container{position:absolute;inset:5px 5px 23px 5px;width:auto!important;height:auto!important;flex:none!important;display:flex;align-items:center;justify-content:center;}
+#page3 .hud-svg-main,#page3 .hud-svg-next{fill:none!important;stroke:#fff!important;stroke-width:4.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 10px #ffffffb0)!important;}
+#page3 .hud-distance-tag{position:absolute!important;right:8px!important;bottom:5px!important;z-index:5;display:block!important;width:auto!important;margin:0!important;padding:2px 5px!important;border-radius:4px;background:#000a;color:#fff!important;font-size:clamp(10px,1.35vw,16px)!important;font-weight:600!important;line-height:1!important;letter-spacing:0!important;text-shadow:none!important;white-space:nowrap;}
+#page3 .hud-right-top .hud-distance-tag{right:6px!important;bottom:4px!important;font-size:clamp(9px,1.15vw,14px)!important;}
+@media (orientation:landscape){
+ #page3 .hud-left-main #hud-main-arrow-container{inset:4px 4px 23px 4px;}
+ #page3 .hud-right-top #hud-next-arrow-container{inset:4px 4px 21px 4px;}
+}
+
+/* HUD rafine oklar ve düşük profilli mesafe bilgisi */
+#page3 .hud-svg-main,#page3 .hud-svg-next{
+  fill:none!important;stroke:#fff!important;stroke-width:3.1!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:drop-shadow(0 0 3px #ffffff70)!important;
+}
+#page3 .hud-left-main #hud-main-arrow-container{inset:2px 2px 18px 2px!important;}
+#page3 .hud-right-top #hud-next-arrow-container{inset:2px 2px 17px 2px!important;}
+#page3 .hud-distance-tag{
+  font-size:clamp(8px,1vw,11px)!important;font-weight:400!important;
+  letter-spacing:0!important;line-height:1!important;padding:1px 3px!important;
+  opacity:.82;background:transparent!important;text-shadow:0 1px 2px #000!important;
+}
+#page3 .hud-right-top .hud-distance-tag{font-size:clamp(8px,.9vw,10px)!important;font-weight:400!important;}
+#page3 #hud-speed{display:none!important;}
+#page3 .speed-limit-sub{font-size:clamp(7px,1vw,10px)!important;font-weight:400!important;}
+#page3 .speed-limit-val{font-weight:500!important;}
+@media (orientation:landscape){
+ #page3 .hud-left-main #hud-main-arrow-container{inset:2px 2px 17px 2px!important;}
+ #page3 .hud-right-top #hud-next-arrow-container{inset:2px 2px 16px 2px!important;}
+}
+
+
+/* Son düzeltme: HUD metinleri küçük ve ayna modunda da düz okunur. */
+#page3 .hud-distance-tag{
+  font-size:clamp(10px,1.15vw,13px)!important;
+  font-weight:400!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  text-shadow:0 1px 2px #000!important;
+  opacity:.9;
+}
+#page3 .hud-right-top .hud-distance-tag{font-size:clamp(10px,1.05vw,12px)!important;}
+#page3 .speed-limit-sub{font-size:clamp(9px,1.05vw,12px)!important;font-weight:400!important;}
+#page3 .speed-limit-val{font-weight:500!important;}
+/* Cam yansimasi: HUD iceriginin tamami tek katmanda yatay cevrilir.
+   Alt ogeler ayri cevrilmez; boylece oklar, yazilar ve hiz tabelasi
+   camdaki yansimada birlikte dogru yone ve okunusa doner. */
+#page3 .hud-mirror-grid{transform:none!important;transform-origin:center center;}
+#page3 .hud-mirror-grid.mirror-mode{transform:scaleX(-1)!important;}
+#page3 .hud-mirror-grid.mirror-mode .hud-distance-tag,
+#page3 .hud-mirror-grid.mirror-mode .speed-limit-circle,
+#page3 .hud-mirror-grid.mirror-mode .speed-limit-sub,
+#page3 .hud-mirror-grid.mirror-mode #hud-road-limit{transform:none!important;}
+
+/* Sayfa 2 ana yön işaretçisi: açık SVG yollarını dolgu yerine net çizgi olarak çiz. */
+#page2 #nav-arrow-container{position:relative;isolation:isolate;}
+#page2 #nav-arrow-container .crystal-svg-large{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  fill:none!important;stroke:#fff!important;stroke-width:7!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+  filter:drop-shadow(0 0 12px #ffffffbb)!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large path{fill:none!important;stroke:currentColor;}
+
+
+/* HUD son tipografi ayari: mesafe ve birim yazilari cok kucuk, ince ve sade. */
+#page3 .hud-distance-tag,
+#page3 .hud-right-top .hud-distance-tag {
+  font-size: 7px !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  padding: 1px 3px !important;
+  background: rgba(0,0,0,.42) !important;
+  text-shadow: none !important;
+}
+#page3 .speed-limit-sub {
+  font-size: 7px !important;
+  font-weight: 300 !important;
+  letter-spacing: 0 !important;
+}
+
+/* HUD metinleri: küçük, sade ve normal ağırlıkta. Yön oklarının boyutuna dokunulmaz. */
+#page3 .hud-distance-tag,
+#page3 .hud-right-top .hud-distance-tag,
+#page3 .hud-main-caption,
+#page3 .hud-green-caption,
+#page3 .hud-main-hint,
+#page3 .hud-next-hint,
+#page3 .speed-limit-sub,
+#page3 .hud-right-bottom .small-note {
+  font-family: Arial, sans-serif !important;
+  font-size: 8px !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0 !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  text-transform: none !important;
+}
+#page3 .hud-distance-tag {
+  padding: 1px 3px !important;
+  background: transparent !important;
+  border: 0 !important;
+  opacity: .9;
+}
+#page3 .hud-main-caption,
+#page3 .hud-green-caption,
+#page3 .hud-main-hint,
+#page3 .hud-next-hint { font-weight: 400 !important; }
+
+/* HUD gostergelerinde sabit 3px yazi: ekran donse veya HUD yeniden acilsa da boyut degismez. */
+#page3 .hud-distance-tag,
+#page3 .hud-right-top .hud-distance-tag,
+#page3 .speed-limit-sub,
+#page3 .hud-main-caption,
+#page3 .hud-green-caption,
+#page3 .hud-main-hint,
+#page3 .hud-next-hint,
+#page3 .hud-right-bottom .small-note {
+  font-size: 3px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+
+/* HUD hiz limiti tabelasi: sayi dairenin icinde kalir ve basamak sayisina uyum saglar. */
+#page3 .speed-limit-circle {
+  container-type: size !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+#page3 .speed-limit-val {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 5% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-align: center !important;
+  font-size: clamp(28px, 7vw, 72px) !important;
+  line-height: .95 !important;
+  letter-spacing: -.07em !important;
+  font-variant-numeric: tabular-nums !important;
+  transform: none !important;
+}
+@supports (font-size: 1cqi) {
+  #page3 .speed-limit-val {
+    font-size: min(43cqi, 43cqb) !important;
+  }
+}
+
+/* Final typography: HUD marker labels and page 2 marker distance are 12px. */
+#page3 .hud-distance-tag,
+#page3 .hud-right-top .hud-distance-tag,
+#page3 .hud-main-hint,
+#page3 .hud-next-hint,
+#page3 .hud-main-caption,
+#page3 .hud-green-caption,
+#page3 .speed-limit-sub,
+#page3 #hud-speed {
+  font-size: 12px !important;
+  line-height: 1.1 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+#page2 .distance-next {
+  font-size: 12px !important;
+  line-height: 1.1 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+}
+
+/* Ayna modunda yalnizca HUD ana katmani yansitilir. */
+#page3 .hud-mirror-grid.mirror-mode .hud-distance-tag,
+#page3 .hud-mirror-grid.mirror-mode .speed-limit-circle,
+#page3 .hud-mirror-grid.mirror-mode .speed-limit-sub,
+#page3 .hud-mirror-grid.mirror-mode #hud-road-limit{transform:none!important;}
+
+/* HUD cam yansimasinda okunurluk: mevcut ok geometrisini koru, cizgiyi kontrollu kalinlastir. */
+#page3 .hud-svg-main,
+#page3 .hud-svg-next {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 6.2px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  paint-order: stroke fill !important;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.9))
+          drop-shadow(0 0 5px rgba(255,255,255,.42)) !important;
+}
+#page3 .hud-svg-main path,
+#page3 .hud-svg-next path {
+  fill: none !important;
+  stroke: #fff !important;
+  stroke-width: 6.2px !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+
+/* Sayfa 2: ana yön işaretçisini kullanılabilir alanın tamamına yay. */
+#page2 .arrow-box{position:relative!important;flex:1 1 0!important;min-height:0!important;overflow:hidden!important;}
+#page2 #nav-arrow-container{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+#page2 #nav-arrow-container .crystal-svg-large{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;}
+#page2 .distance-next{position:absolute!important;z-index:3;left:0;right:0;bottom:5px;margin:0!important;text-align:center;pointer-events:none;}
+/* HUD aynalama: yatay ve dikey eksenler birbirinden bağımsızdır. */
+#page3 .hud-mirror-grid{transform:none!important;transform-origin:center center!important;}
+#page3 .hud-mirror-grid.mirror-horizontal{transform:scaleX(-1)!important;}
+#page3 .hud-mirror-grid.mirror-vertical{transform:scaleY(-1)!important;}
+#page3 .hud-mirror-grid.mirror-horizontal.mirror-vertical{transform:scale(-1,-1)!important;}
+
+/* HUD speed-limit sign: lock a true 1:1 circle in every orientation. */
+#page3 .hud-right-bottom {
+  position: relative !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+#page3 .hud-right-bottom .speed-limit-circle {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(78%, 38vh, 230px) !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 78% !important;
+  max-height: 78% !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+#page3 .hud-right-bottom .speed-limit-val {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-inline: 5% !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+#page3 .hud-right-bottom .speed-limit-sub {
+  max-width: 100% !important;
+  white-space: nowrap !important;
+}
+@media (orientation: landscape) {
+  #page3 .hud-right-bottom .speed-limit-circle {
+    width: min(78%, 38vh, 230px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+  }
+}
+
+/* HUD speed-limit sign: center it inside the complete lower-right panel. */
+#page3 .hud-right-bottom .speed-limit-circle {
+  inset: 0 !important;
+  margin: auto !important;
+}
+
+/* Main maneuver arrow: its pulse and glow intensify as the maneuver approaches. */
+#page3 #hud-main-arrow-container .hud-svg-main {
+  animation: hudManeuverApproachPulse var(--hud-pulse-duration, 2.4s) ease-in-out infinite !important;
+  filter: brightness(var(--hud-brightness-low, 1.06))
+          drop-shadow(0 0 var(--hud-glow-low, 5px) rgba(255,255,255,.95)) !important;
+  transition: filter .35s ease !important;
+}
+@keyframes hudManeuverApproachPulse {
+  0%, 100% {
+    filter: brightness(var(--hud-brightness-low, 1.06))
+            drop-shadow(0 0 var(--hud-glow-low, 5px) rgba(255,255,255,.9));
+  }
+  50% {
+    filter: brightness(var(--hud-brightness-high, 1.2))
+            drop-shadow(0 0 var(--hud-glow-high, 10px) rgba(255,255,255,1));
+  }
+}
+
+/* 59 m kala ana yön oku, araç sinyali gibi yanıp söner (~1,4 Hz). */
+#hud-main-arrow-container.turn-signal{animation:hudTurnSignal .7s linear infinite;}
+@keyframes hudTurnSignal{0%,49.9%{opacity:1}50%,100%{opacity:.07}}
+
+/* HUD haritası: sağ alt panelin tamamını kaplar. */
+#page3 .hud-right-bottom.hud-map-panel{
+  position:relative!important;display:block!important;flex:1 1 50%!important;
+  min-height:0!important;padding:0!important;overflow:hidden!important;
+  background:#000!important;border:0!important;
+}
+#page3 #hud-route-map{
+  position:absolute;inset:0;width:100%;height:100%;min-height:0;
+  background:#000;z-index:1;overflow:hidden;
+}
+#page3 #hud-route-map .leaflet-tile-pane img{
+  filter:grayscale(1) invert(1) brightness(1.12) contrast(1.35);
+}
+#page3 #hud-route-map .leaflet-container{background:#000;color:#fff;font:10px Arial,sans-serif}
+#page3 #hud-route-map .leaflet-control-attribution{
+  background:#000b!important;color:#ddd!important;font-size:7px!important;
+}
+#page3 #hud-route-map .leaflet-control-attribution a{color:#fff!important}
+#page3 #hud-route-map .leaflet-control-zoom{display:none}
+#page3 .hud-map-legend{
+  position:absolute;z-index:500;left:4px;right:4px;bottom:4px;
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+  padding:3px 4px;border:1px solid #ffffff50;border-radius:5px;
+  background:#000d;color:#fff;font:8px/1.1 Arial,sans-serif;pointer-events:none;
+}
+#page3 .hud-map-legend span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#page3 .hud-map-legend i{display:inline-block;width:10px;height:3px;border-radius:3px}
+#page3 .hud-map-legend .legend-route{background:#20e65a}
+#page3 .hud-map-legend .legend-point{width:7px;height:7px;border-radius:50%;background:#fff;border:1px solid #111}
+#page3 .hud-map-marker{
+  width:11px;height:11px;border:2px solid #000;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 2px #fff8;
+}
+#page3 .hud-map-marker.current{
+  width:10px;height:10px;background:#39aaff;border-color:#fff;
+  box-shadow:0 0 0 2px #39aaff88;
+}
+#page3 .hud-map-marker.endpoint{
+  display:grid;place-items:center;width:19px;height:19px;border:2px solid #000;
+  border-radius:50%;background:#fff;color:#000;font:900 10px/1 Arial,sans-serif;
+  box-shadow:0 0 0 2px #ffffff90;
+}
+@media (orientation:landscape){
+  #page3 .hud-map-legend{font-size:9px;gap:10px}
+}
+
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+<div id="system-lock-screen">
+  <h2 id="lock-title">VUnav kullanılamıyor</h2>
+  <p id="lock-desc">Bu navigasyon Android telefon veya tablet ve internet bağlantısı gerektirir.</p>
+</div>
+
+<section id="page1" class="page active">
+  <div class="landing-shell">
+    <header class="brand-head">
+      <div class="brand-mark"><span>VU</span>nav</div>
+      <div class="brand-subtitle">AKILLI NAVİGASYON</div>
+      <div class="network-pill" id="network-badge">Bağlantı kontrol ediliyor</div>
+    </header>
+    <div id="mazda-showcase" class="landing-hero" aria-label="VUnav akıllı navigasyon tanıtım alanı">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="hero-live-dot"></span> AKILLI SÜRÜŞ DENEYİMİ</div>
+        <div class="hero-title">Yolun <span>kontrolü</span><br>seninle.</div>
+        <p class="hero-description">Canlı GPS takibi, akıllı rota hesaplama ve net sesli yönlendirme. Her yolculukta yanında.</p>
+        <div class="hero-capabilities">
+          <div class="hero-capability"><span>⌖</span><b>CANLI GPS</b></div>
+          <div class="hero-capability"><span>↗</span><b>AKILLI ROTA</b></div>
+          <div class="hero-capability"><span>◖))</span><b>SESLİ REHBER</b></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <svg class="hero-road" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M72 260C91 202 142 184 174 145C207 104 196 70 245 0" stroke="#263b55" stroke-width="76" stroke-linecap="round"/>
+          <path d="M72 260C91 202 142 184 174 145C207 104 196 70 245 0" stroke="#91a8c6" stroke-opacity=".35" stroke-width="2" stroke-dasharray="12 13" stroke-linecap="round"/>
+          <path d="M72 260C91 202 142 184 174 145C207 104 196 70 245 0" stroke="#39aaff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 17"/>
+          <circle cx="72" cy="260" r="9" fill="#39aaff"/><circle cx="245" cy="0" r="9" fill="#39e75b"/>
+          <circle cx="72" cy="260" r="18" stroke="#39aaff" stroke-opacity=".35" stroke-width="2"/><circle cx="245" cy="0" r="18" stroke="#39e75b" stroke-opacity=".35" stroke-width="2"/>
+        </svg>
+        <div class="hero-map-pin"><span>➤</span></div>
+        <div class="hero-route-tag"><small>ROTA HAZIR</small><b>En iyi güzergâh</b><span>Canlı trafik destekli</span></div>
+        <div class="hero-signal"><i></i><i></i><i></i><span>GPS AKTİF</span></div>
+      </div>
+    </div>
+    <div class="route-card">
+      <div class="route-card-title"><span class="title-dot"></span> YENİ ROTA</div>
+      <div class="form-group route-field start-field">
+        <label for="start-input">BAŞLANGIÇ</label>
+        <div class="field-wrap"><span class="field-pin blue-pin">●</span><input id="start-input" type="text" autocomplete="off" placeholder="Başlangıç konumunu gir" oninput="handleSearchInput('start')"><button class="field-action" type="button" onclick="useCurrentLocation()" aria-label="GPS konumumu al">◎</button></div>
+        <div id="start-suggestions" class="suggestions-list"></div>
+      </div>
+      <div class="form-group route-field end-field">
+        <label for="end-input">HEDEF</label>
+        <div class="field-wrap"><span class="field-pin green-pin">●</span><input id="end-input" type="text" autocomplete="off" placeholder="Hedef konumunu gir" oninput="handleSearchInput('end')"><span class="field-action field-end-icon">⌖</span></div>
+        <div id="end-suggestions" class="suggestions-list"></div>
+      </div>
+      <button class="btn btn-gps gps-wide" onclick="useCurrentLocation()"><span class="gps-symbol">◎</span><span><b>MEVCUT KONUMU KULLAN</b><small>GPS ile konumunu al</small></span></button>
+      <button class="btn btn-start" id="start-btn" onclick="startNavigationFlow()"><span class="start-symbol">➤</span><span><b>NAVİGASYONU BAŞLAT</b><small>Canlı rota oluştur ve başlat</small></span></button>
+    </div>
+    <nav class="landing-actions" aria-label="Hızlı işlemler">
+      <button onclick="enterHudMode()"><span>◉</span><b>HUD MODU</b></button>
+      <button onclick="toggleFullscreen()"><span>⛶</span><b>TAM EKRAN</b></button>
+      <button onclick="toggleVoice()"><span>◖))</span><b>SESLİ YÖNLENDİRME</b></button>
+    </nav>
+        <button id="pwa-install-btn" class="btn btn-install" type="button" onclick="installPWA()" style="display:none;margin:0;min-height:46px;justify-content:center;align-items:center;gap:8px;background:linear-gradient(110deg,#1f6feb,#39aaff);color:#fff;box-shadow:0 6px 20px #1f6feb44;"><span>⬇</span><b>UYGULAMAYI YÜKLE (CHROME / ANDROID)</b></button>
+    <div id="status-msg" role="status" aria-live="polite"></div>
+    <p class="landing-foot"><span>ⓘ</span> İnternet bağlantısı ve konum izni gereklidir.</p>
+  </div>
+</section>
+
+<section id="page2" class="page">
+  <div class="nav-container">
+    <div class="top-bar"><span>Kalan: <b id="total-dist">-- km</b></span><span>Süre: <b id="total-time">-- dk</b></span></div>
+    <div class="arrow-box">
+      <div id="nav-arrow-container" aria-label="Ana navigasyon yön işareti"></div>
+      <div class="distance-next" id="step-dist">-- m</div>
+    </div>
+    <div class="bottom-stats">
+      <div class="stat-box"><span>ARAÇ HIZI</span><strong id="speed-val">0 km/sa</strong></div>
+      <div class="stat-box"><span>YOL LİMİTİ</span><strong id="page2-limit">Bilinmiyor</strong></div>
+    </div>
+    <div class="nav-controls">
+      <button class="btn btn-hud" onclick="enterHudMode()">🚘 HUD</button>
+      <button class="btn btn-back" onclick="toggleFullscreen()">⛶ Tam ekran</button>
+      <button class="btn btn-back" onclick="stopNavigation()">✖ Bitir</button>
+    </div>
+    <div id="status-msg-nav" class="small-note" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="page3" class="page">
+  <div class="hud-controls">
+    <button class="hud-control home" onclick="returnToHome()" aria-label="Ana ekrana dön" title="Ana ekrana dön">⌂</button>
+    <button class="hud-control fullscreen" onclick="toggleFullscreen()" aria-label="Tam ekranı aç veya kapat" title="Tam ekran">⛶</button>
+    <button class="hud-control mirror" id="hud-mirror-toggle" onclick="toggleHudMirror('x')" aria-label="HUD görüntüsünü yatay aynala" title="Yatay ayna" aria-pressed="false">⇄</button>
+    <button class="hud-control mirror" id="hud-mirror-vertical-toggle" onclick="toggleHudMirror('y')" aria-label="HUD görüntüsünü dikey aynala" title="Dikey ayna" aria-pressed="false">⇅</button>
+    <button class="hud-control hud-audio" onclick="toggleVoice()" aria-label="Sesli yönlendirmeyi aç veya kapat" title="Sesli yönlendirme">◖))</button>
+    <button class="hud-control exit" onclick="exitHudMode()" aria-label="HUD modundan çık" title="HUD modundan çık">✕</button>
+  </div>
+  <div class="hud-mirror-grid">
+    <div class="hud-left-main">
+      <div class="hud-main-caption" aria-hidden="true">ANA YÖN</div>
+      <div id="hud-main-arrow-container"></div>
+      <div class="main-dist hud-distance-tag" id="hud-main-dist">-- m</div>
+      <div class="hud-main-hint" id="hud-main-hint" aria-hidden="true">ROTAYI TAKİP EDİN</div>
+    </div>
+    <div class="hud-right-column">
+      <div class="hud-right-top">
+        <div class="hud-green-caption" aria-hidden="true">SONRAKİ DÖNÜŞ</div>
+        <div id="hud-next-arrow-container"></div>
+        <div class="next-dist-only hud-distance-tag" id="hud-next-dist">-- m</div>
+        <div class="hud-next-hint" aria-hidden="true">SONRAKİ MANEVRA</div>
+      </div>
+      <div class="hud-right-bottom hud-map-panel" aria-label="Canlı güzergâh haritası">
+        <div id="hud-route-map" role="application" aria-label="Başlangıç, hedef ve sürüş güzergâhı haritası"></div>
+        <div class="hud-map-legend"><span><i class="legend-route"></i> Rota</span><span><i class="legend-point"></i> Başlangıç / Hedef</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+"use strict";
+
+// VUnav tek HTML dosyasıdır. OSRM rota talimatları ve Leaflet tabanlı HUD haritası sunar.
+const $ = id => document.getElementById(id);
+const state = {
+  startCoords:null, endCoords:null, routeSteps:[], routeGeometry:[],
+  currentStepIndex:0, watchId:null, searchTimers:{start:null,end:null}, searchControllers:{start:null,end:null},
+  isRerouting:false, lastSpokenKey:"", wakeLock:null, deferredPrompt:null,
+  lastLimitCheckTime:0, currentRoadSpeedLimit:"--", lastLimitPosition:null,
+  lastRerouteAt:0, lastGpsPosition:null, lastStepDistance:Infinity,
+  routeRequestController:null, active:false, lastVoiceAt:0,
+  routeCum:null, routeLength:0, maneuverProgress:null, routeProgress:0, spokenKeys:new Set(), hudMap:null, hudRouteLayer:null, hudStartMarker:null, hudEndMarker:null, hudCurrentMarker:null, hudTileLayer:null, hudTileFallbackAttempted:false, leafletPromise:null
+};
+const NAV_ICONS = {
+  straight:'<svg viewBox="0 0 100 100"><path d="M50 90 V28 M25 53 L50 25 L75 53"/></svg>',
+  right:'<svg viewBox="0 0 100 100"><path d="M28 90 V48 Q28 28 48 28 H78 M58 8 L80 28 L58 48"/></svg>',
+  left:'<svg viewBox="0 0 100 100"><path d="M72 90 V48 Q72 28 52 28 H22 M42 8 L20 28 L42 48"/></svg>',
+  slightRight:'<svg viewBox="0 0 100 100"><path d="M30 90 V58 L70 18 M46 18 H70 V42"/></svg>',
+  slightLeft:'<svg viewBox="0 0 100 100"><path d="M70 90 V58 L30 18 M54 18 H30 V42"/></svg>',
+  sharpRight:'<svg viewBox="0 0 100 100"><path d="M25 90 V38 Q25 18 45 18 H78 M58 2 L80 18 L58 36"/></svg>',
+  sharpLeft:'<svg viewBox="0 0 100 100"><path d="M75 90 V38 Q75 18 55 18 H22 M42 2 L20 18 L42 36"/></svg>',
+  uturn:'<svg viewBox="0 0 100 100"><path d="M28 90 V42 Q28 12 58 12 Q85 12 85 42 V65 M65 45 L85 67 L98 45"/></svg>',
+  roundabout:'<svg viewBox="0 0 100 100"><path d="M50 25 A27 27 0 1 0 77 52 M77 52 L58 48 M77 52 L72 32 M50 5 L50 18"/></svg>',
+  merge:'<svg viewBox="0 0 100 100"><path d="M50 90 V25 M20 90 L50 60 M30 60 H50 V80 M30 5 L50 25 L70 5"/></svg>',
+  arrive:'<svg viewBox="0 0 100 100"><path d="M25 90 V10 M25 15 H78 L65 35 L78 55 H25"/></svg>'
+};
+
+function setStatus(message, isError=false) {
+  const el = $('status-msg');
+  if (el) { el.textContent = message; el.style.color = isError ? '#ff7777' : '#fff'; }
+  const nav = $('status-msg-nav');
+  if (nav) nav.textContent = message;
+}
+function setNetworkState() {
+  const online = navigator.onLine;
+  $('network-badge').textContent = online ? '📡 İnternet bağlantısı var • GPS hazır' : '⚠ İnternet bağlantısı yok';
+  $('network-badge').style.borderColor = online ? '#fff' : '#ff7777';
+}
+function isSupportedMobile() {
+  // Android telefonlar ve tabletler desteklenir. Android tablet UA değerlerinde
+  // çoğu zaman "Mobile" ifadesi bulunmaz; bu nedenle bu koşul aranmaz.
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  return isAndroid && hasTouch;
+}
+function checkMobileAndInternet() {
+  if (!isSupportedMobile()) {
+    $('lock-title').textContent = 'Android cihaz gerekli';
+    $('lock-desc').textContent = 'VUnav Android telefonlarda ve Android tabletlerde çalışır. Android cihazınızdan açın.';
+    $('system-lock-screen').style.display = 'flex';
+    return false;
+  }
+  if (!navigator.onLine) {
+    $('lock-title').textContent = 'İnternet bağlantısı gerekli';
+    $('lock-desc').textContent = 'Adres arama ve rota hesaplama için Wi-Fi veya mobil veriyi açın.';
+    $('system-lock-screen').style.display = 'flex';
+    return false;
+  }
+  $('system-lock-screen').style.display = 'none';
+  return true;
+}
+window.addEventListener('online', () => { setNetworkState(); $('system-lock-screen').style.display='none'; });
+window.addEventListener('offline', () => {
+  setNetworkState();
+  if (state.active) setStatus('İnternet kesildi. Rota güncellemesi durdu.', true);
+  else checkMobileAndInternet();
+});
+
+function switchPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $(pageId).classList.add('active');
+}
+function getSvgHtml(iconKey, cssClass) {
+  const svg = NAV_ICONS[iconKey] || NAV_ICONS.straight;
+  return svg.replace('<svg', `<svg class="${cssClass}" role="img" aria-hidden="true"`);
+}
+
+function toggleVoice() {
+  state.voiceEnabled = state.voiceEnabled === false;
+  const button = document.querySelector('.hud-audio');
+  if (button) button.textContent = state.voiceEnabled ? '◖))' : '◖×';
+  if (!state.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  setStatus(state.voiceEnabled ? 'Sesli yönlendirme açık.' : 'Sesli yönlendirme kapalı.');
+}
+function speakTurkish(message) {
+  if (state.voiceEnabled === false || !('speechSynthesis' in window) || !message) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = 'tr-TR';
+    utterance.rate = 0.96;
+    utterance.pitch = 1.03;
+    const voices = window.speechSynthesis.getVoices();
+    const trVoice = voices.find(v => /^tr(-|_)/i.test(v.lang));
+    if (trVoice) utterance.voice = trVoice;
+    window.speechSynthesis.speak(utterance);
+  } catch (e) { console.warn('Ses motoru:', e); }
+}
+async function keepScreenAwake() {
+  if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+  if (state.wakeLock) return;
+  try {
+    const lock = await navigator.wakeLock.request('screen');
+    // İstek tamamlanmadan navigasyon durduysa kilidi hemen bırak.
+    if (!state.active) {
+      await lock.release();
+      return;
+    }
+    state.wakeLock = lock;
+    lock.addEventListener('release', () => {
+      if (state.wakeLock === lock) state.wakeLock = null;
+    }, {once:true});
+  } catch (err) {
+    console.warn('Ekran açık tutma kilidi alınamadı:', err);
+    if (state.active) setStatus('Ekranın kapanmasını engelleme bu tarayıcıda desteklenmiyor. Chrome üzerinden açık tutma iznini kontrol edin.', true);
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state.active) keepScreenAwake();
+});
+async function releaseWakeLock() {
+  if (state.wakeLock) {
+    try { await state.wakeLock.release(); } catch (_) {}
+    state.wakeLock = null;
+  }
+}
+
+function handleSearchInput(type) {
+  if (!navigator.onLine) { setStatus('Adres aramak için internet bağlantısı gerekli.', true); return; }
+  clearTimeout(state.searchTimers[type]);
+  if (state.searchControllers[type]) state.searchControllers[type].abort();
+  const input = $(`${type}-input`);
+  const list = $(`${type}-suggestions`);
+  const query = input.value.trim();
+  if (type === 'start') state.startCoords = null;
+  else state.endCoords = null;
+  if (query.length < 3) { list.style.display='none'; return; }
+  state.searchTimers[type] = setTimeout(() => searchAddress(type, query), 1000);
+}
+async function searchAddress(type, query) {
+  const list = $(`${type}-suggestions`);
+  const controller = new AbortController();
+  state.searchControllers[type] = controller;
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=tr,de,en&q=${encodeURIComponent(query)}`;
+    const response = await fetch(url, {signal:controller.signal, headers:{'Accept':'application/json'}});
+    if (!response.ok) throw new Error(`Adres sunucusu HTTP ${response.status}`);
+    const results = await response.json();
+    if (state.searchControllers[type] !== controller) return;
+    list.replaceChildren();
+    results.forEach(place => {
+      const item = document.createElement('div');
+      item.className = 'suggestion-item';
+      item.textContent = place.display_name;
+      item.addEventListener('click', () => {
+        $(`${type}-input`).value = place.display_name;
+        const coords = [Number(place.lat), Number(place.lon)];
+        if (!Number.isFinite(coords[0]) || !Number.isFinite(coords[1])) return;
+        if (type === 'start') state.startCoords = coords; else state.endCoords = coords;
+        list.style.display='none';
+      });
+      list.appendChild(item);
+    });
+    if (!results.length) {
+      const empty = document.createElement('div');
+      empty.className='suggestion-item'; empty.textContent='Adres bulunamadı.';
+      list.appendChild(empty);
+    }
+    list.style.display='block';
+  } catch (error) {
+    if (error.name !== 'AbortError') setStatus('Adres arama sunucusuna erişilemedi. Biraz sonra tekrar deneyin.', true);
+  }
+}
+document.addEventListener('click', event => {
+  if (!event.target.closest('.form-group')) {
+    $('start-suggestions').style.display='none';
+    $('end-suggestions').style.display='none';
+  }
+});
+
+function parseCoordinates(value) {
+  const match = value.trim().match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if (!match) return null;
+  const lat = Number(match[1]), lon = Number(match[2]);
+  if (lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+  return [lat, lon];
+}
+async function geocodeAddress(value) {
+  const coords = parseCoordinates(value);
+  if (coords) return coords;
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=tr,de,en&q=${encodeURIComponent(value)}`;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Adres arama servisi yanıt vermedi.');
+  const data = await response.json();
+  if (!data.length) throw new Error(`"${value}" konumu bulunamadı.`);
+  return [Number(data[0].lat), Number(data[0].lon)];
+}
+async function resolveIfNeeded(coords, inputId) {
+  if (coords) return coords;
+  const value = $(inputId).value.trim();
+  if (!value) throw new Error('Başlangıç ve hedef konumlarını girin.');
+  return geocodeAddress(value);
+}
+function useCurrentLocation() {
+  if (!checkMobileAndInternet()) return;
+  if (!navigator.geolocation) { setStatus('Bu tarayıcı GPS konum hizmetini desteklemiyor.', true); return; }
+  setStatus('GPS konumu alınıyor...');
+  navigator.geolocation.getCurrentPosition(position => {
+    const lat = position.coords.latitude, lon = position.coords.longitude;
+    state.startCoords = [lat, lon];
+    $('start-input').value = `GPS konumum (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+    $('start-suggestions').style.display='none';
+    setStatus('GPS konumu alındı.');
+  }, error => {
+    const messages = {
+      1:'Konum izni reddedildi. Android ayarlarından tarayıcıya konum izni verin.',
+      2:'GPS konumu alınamadı. Telefonun konum servisini ve açık alanı kontrol edin.',
+      3:'GPS isteği zaman aşımına uğradı. Tekrar deneyin.'
+    };
+    setStatus(messages[error.code] || 'GPS konumu alınamadı.', true);
+  }, {enableHighAccuracy:true, timeout:20000, maximumAge:5000});
+}
+
+
+function loadLeafletForHudMap() {
+  if (window.L) return Promise.resolve();
+  if (state.leafletPromise) return state.leafletPromise;
+  state.leafletPromise = new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.crossOrigin='';
+    script.onload=()=>window.L?resolve():reject(new Error('Harita kütüphanesi yüklenemedi.'));
+    script.onerror=()=>reject(new Error('Harita kütüphanesi internetten yüklenemedi.'));
+    document.head.appendChild(script);
+  });
+  return state.leafletPromise;
+}
+function makeHudMapIcon(kind='point') {
+  if(kind==='current') return L.divIcon({className:'',html:'<div class="hud-map-marker current"></div>',iconSize:[10,10],iconAnchor:[5,5]});
+  const letter=kind==='start'?'B':'H';
+  return L.divIcon({className:'',html:`<div class="hud-map-marker endpoint">${letter}</div>`,iconSize:[19,19],iconAnchor:[9.5,9.5]});
+}
+async function initHudMap() {
+  const el=$('hud-route-map');
+  if(!el || !state.routeGeometry?.length) return;
+  try {
+    await loadLeafletForHudMap();
+    if(!state.hudMap) {
+      state.hudMap=L.map(el,{zoomControl:false,attributionControl:true,preferCanvas:true,zoomSnap:.25});
+      // Almanya odaklı OSM karo sunucusu. İlk kaynak hata verirse CARTO yedek kaynağına geç.
+      state.hudTileFallbackAttempted=false;
+      state.hudTileLayer=L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
+        maxZoom:19,attribution:'© OpenStreetMap contributors'
+      }).addTo(state.hudMap);
+      state.hudTileLayer.on('tileerror',()=>{
+        if(state.hudTileFallbackAttempted || !state.hudMap) return;
+        state.hudTileFallbackAttempted=true;
+        if(state.hudTileLayer) state.hudMap.removeLayer(state.hudTileLayer);
+        state.hudTileLayer=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{
+          maxZoom:20,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'
+        }).addTo(state.hudMap);
+      });
+    }
+    if(state.hudRouteLayer) state.hudMap.removeLayer(state.hudRouteLayer);
+    state.hudRouteLayer=L.polyline(state.routeGeometry,{
+      color:'#20e65a',weight:4,opacity:1,lineCap:'round',lineJoin:'round'
+    }).addTo(state.hudMap);
+    if(state.hudStartMarker) state.hudMap.removeLayer(state.hudStartMarker);
+    if(state.hudEndMarker) state.hudMap.removeLayer(state.hudEndMarker);
+    state.hudStartMarker=L.marker(state.startCoords,{icon:makeHudMapIcon('start')}).addTo(state.hudMap).bindTooltip('BAŞLANGIÇ',{permanent:false,direction:'top'});
+    state.hudEndMarker=L.marker(state.endCoords,{icon:makeHudMapIcon('end')}).addTo(state.hudMap).bindTooltip('HEDEF',{permanent:false,direction:'top'});
+    if(state.lastGpsPosition) updateHudMapPosition(state.lastGpsPosition.lat,state.lastGpsPosition.lon);
+    state.hudMap.fitBounds(state.hudRouteLayer.getBounds(),{padding:[12,12],maxZoom:16,animate:false});
+    setTimeout(()=>state.hudMap?.invalidateSize({pan:false}),120);
+  } catch(error) {
+    console.warn('HUD haritası açılamadı:',error);
+    el.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#fff;font:10px Arial;background:#000">Harita yüklenemedi.<br>İnternet bağlantısını kontrol edin.</div>';
+  }
+}
+function updateHudMapPosition(lat,lon) {
+  if(!state.hudMap || !window.L || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
+  const point=[lat,lon];
+  if(!state.hudCurrentMarker) {
+    state.hudCurrentMarker=L.marker(point,{icon:makeHudMapIcon('current'),zIndexOffset:1000}).addTo(state.hudMap);
+  } else state.hudCurrentMarker.setLatLng(point);
+}
+function clearHudMap() {
+  if(state.hudMap) {
+    [state.hudRouteLayer,state.hudStartMarker,state.hudEndMarker,state.hudCurrentMarker].forEach(layer=>{
+      if(layer) state.hudMap.removeLayer(layer);
+    });
+  }
+  state.hudRouteLayer=state.hudStartMarker=state.hudEndMarker=state.hudCurrentMarker=null;
+}
+
+async function fetchAndApplyRoute(origin, destination, alternative=false) {
+  if (!navigator.onLine) throw new Error('İnternet bağlantısı yok.');
+  if (state.routeRequestController) state.routeRequestController.abort();
+  const controller = new AbortController();
+  state.routeRequestController = controller;
+  setStatus(alternative ? 'Alternatif rota hesaplanıyor...' : 'Sürüş rotası hesaplanıyor...');
+  const coords = `${origin[1]},${origin[0]};${destination[1]},${destination[0]}`;
+  const url = `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=true&alternatives=false`;
+  const response = await fetch(url, {signal:controller.signal});
+  if (!response.ok) throw new Error(`Rota sunucusu yanıt vermedi (HTTP ${response.status}).`);
+  const data = await response.json();
+  if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error('Bu noktalar arasında sürüş rotası bulunamadı.');
+  const route = data.routes[0];
+  const steps = route.legs?.[0]?.steps || [];
+  if (!steps.length || !route.geometry?.coordinates?.length) throw new Error('Rota talimatları alınamadı.');
+  state.startCoords = origin;
+  state.endCoords = destination;
+  state.routeSteps = steps;
+  state.routeGeometry = route.geometry.coordinates.map(c => [c[1],c[0]]);
+  if($('page3')?.classList.contains('active')) initHudMap();
+  state.currentStepIndex = (steps.length > 1 && steps[0].maneuver?.type === 'depart') ? 1 : 0;
+  state.lastSpokenKey = '';
+  state.lastStepDistance = Infinity;
+  state.spokenKeys = new Set();
+  buildRouteProgress();
+  $('total-dist').textContent = `${(route.distance/1000).toFixed(1)} km`;
+  $('total-time').textContent = `${Math.round(route.duration/60)} dk`;
+  const currentStep = steps[state.currentStepIndex] || steps[0];
+  const first = getManeuverInfo(currentStep.maneuver);
+  updateStepUI(Math.max(0, state.maneuverProgress[state.currentStepIndex] - state.routeProgress));
+  setStatus('');
+  speakTurkish((alternative ? 'Yeni rota oluşturuldu. ' : 'Navigasyon başlatıldı. ') + first.voiceText);
+}
+function getManeuverInfo(maneuver={}) {
+  const type = maneuver.type || '';
+  const mod = maneuver.modifier || '';
+  const exit = maneuver.exit ? `${maneuver.exit}. çıkıştan ` : '';
+  if (type === 'arrive') return {icon:'arrive',voiceText:'Hedefinize ulaştınız.'};
+  if (type === 'roundabout' || type === 'rotary' || type === 'roundabout turn') return {icon:'roundabout',voiceText:`Döner kavşakta ${exit}çıkın.`};
+  if (type === 'merge' || type === 'on ramp' || type === 'off ramp' || type === 'fork') return {icon:mod.includes('left')?'slightLeft':'slightRight',voiceText:'Yol ayrımını takip edin.'};
+  if (mod.includes('uturn')) return {icon:'uturn',voiceText:'U dönüşü yapın.'};
+  if (mod.includes('sharp left')) return {icon:'sharpLeft',voiceText:'Keskin sola dönün.'};
+  if (mod.includes('slight left')) return {icon:'slightLeft',voiceText:'Hafif sola yönelin.'};
+  if (mod.includes('left')) return {icon:'left',voiceText:'Sola dönün.'};
+  if (mod.includes('sharp right')) return {icon:'sharpRight',voiceText:'Keskin sağa dönün.'};
+  if (mod.includes('slight right')) return {icon:'slightRight',voiceText:'Hafif sağa yönelin.'};
+  if (mod.includes('right')) return {icon:'right',voiceText:'Sağa dönün.'};
+  return {icon:'straight',voiceText:'Düz ilerleyin.'};
+}
+function formatDistance(meters) {
+  if (!Number.isFinite(meters)) return '-- m';
+  return meters >= 1000 ? `${(meters/1000).toFixed(1)} km` : `${Math.max(0,Math.round(meters))} m`;
+}
+function updateStepUI(distanceToNext) {
+  state.latestDistanceToNext = Number.isFinite(Number(distanceToNext)) ? Math.max(0, Number(distanceToNext)) : null;
+  const step = state.routeSteps[state.currentStepIndex];
+  if (!step) return;
+  const info = getManeuverInfo(step.maneuver);
+  const text = formatDistance(distanceToNext);
+  $('nav-arrow-container').innerHTML = getSvgHtml(info.icon,'crystal-svg-large');
+  $('step-dist').textContent = text;
+  $('hud-main-arrow-container').innerHTML = getSvgHtml(info.icon,'hud-svg-main');
+  $('hud-main-dist').textContent = text;
+  const approachDistance = Number.isFinite(Number(distanceToNext)) ? Math.max(0, Number(distanceToNext)) : 1000;
+  const approachLevel = approachDistance <= 45 ? 1 : approachDistance <= 100 ? .82 : approachDistance <= 200 ? .62 : approachDistance <= 500 ? .36 : .12;
+  const arrowBox = $('hud-main-arrow-container');
+  arrowBox.style.setProperty('--hud-brightness-low', (1 + approachLevel * .48).toFixed(2));
+  arrowBox.style.setProperty('--hud-brightness-high', (1.12 + approachLevel * .68).toFixed(2));
+  arrowBox.style.setProperty('--hud-glow-low', `${(4 + approachLevel * 11).toFixed(1)}px`);
+  arrowBox.style.setProperty('--hud-glow-high', `${(9 + approachLevel * 17).toFixed(1)}px`);
+  arrowBox.style.setProperty('--hud-pulse-duration', `${(2.4 - approachLevel * 1.25).toFixed(2)}s`);
+  // Sinyal gibi yanıp sönme: yalnızca gerçek dönüşlerde ve manevraya 59 m veya daha az kala.
+  const blinkOn = Number.isFinite(Number(distanceToNext)) && Number(distanceToNext) <= TURN_SIGNAL_DISTANCE
+    && info.icon !== 'straight' && info.icon !== 'arrive';
+  arrowBox.classList.toggle('turn-signal', blinkOn);
+  // OSRM: steps[i].maneuver adımın BAŞINDAKİ manevradır; adım[i].distance ise bu manevradan bir sonrakine olan yoldur.
+  const next = state.routeSteps[state.currentStepIndex+1];
+  if (next) {
+    const nextInfo = getManeuverInfo(next.maneuver);
+    $('hud-next-arrow-container').innerHTML = getSvgHtml(nextInfo.icon,'hud-svg-next');
+    $('hud-next-dist').textContent = formatDistance(step.distance || 0);
+  } else {
+    $('hud-next-arrow-container').innerHTML = '';
+    $('hud-next-dist').textContent = '-- m';
+  }
+}
+function getDistanceMeters(lat1,lon1,lat2,lon2) {
+  const rad = Math.PI/180, R=6371000;
+  const p1=lat1*rad,p2=lat2*rad,dp=(lat2-lat1)*rad,dl=(lon2-lon1)*rad;
+  const a=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;
+  return 2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function distanceToSegmentMeters(p,a,b) {
+  const lat0=p[0]*Math.PI/180;
+  const scaleX=111320*Math.cos(lat0), scaleY=110540;
+  const px=0, py=0;
+  const ax=(a[1]-p[1])*scaleX, ay=(a[0]-p[0])*scaleY;
+  const bx=(b[1]-p[1])*scaleX, by=(b[0]-p[0])*scaleY;
+  const dx=bx-ax,dy=by-ay;
+  const denom=dx*dx+dy*dy;
+  const t=denom ? Math.max(0,Math.min(1,-(ax*dx+ay*dy)/denom)) : 0;
+  return Math.hypot(ax+t*dx,ay+t*dy);
+}
+function getMinDistanceToRoute(lat,lon) {
+  const geometry=state.routeGeometry;
+  if (geometry.length<2) return Infinity;
+  let min=Infinity;
+  for(let i=0;i<geometry.length-1;i++) {
+    const d=distanceToSegmentMeters([lat,lon],geometry[i],geometry[i+1]);
+    if(d<min) min=d;
+    if(min<5) break;
+  }
+  return min;
+}
+function getCurrentSpeed(position) {
+  const speed=position.coords.speed;
+  return Number.isFinite(speed) && speed>=0 ? Math.round(speed*3.6) : 0;
+}
+function parseSpeedLimit(value) {
+  if (!value) return '--';
+  const normalized=String(value).trim().toLowerCase();
+  if (/^\d+(?:\.\d+)?$/.test(normalized)) return String(Math.round(Number(normalized)));
+  const kmh=normalized.match(/^(\d+(?:\.\d+)?)\s*km\/?h$/);
+  if(kmh) return String(Math.round(Number(kmh[1])));
+  // DE:urban, signals, variable and other conditional values are not guessed.
+  return normalized === 'none' ? '∞' : '--';
+}
+async function fetchRoadSpeedLimit(lat,lon) {
+  if(!navigator.onLine || Date.now()-state.lastLimitCheckTime<20000) return;
+  state.lastLimitCheckTime=Date.now();
+  const query=`[out:json][timeout:8];way(around:20,${lat},${lon})["highway"]["maxspeed"];out tags geom;`;
+  try {
+    const url=`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
+    const response=await fetch(url,{signal:AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined});
+    if(!response.ok) throw new Error('Overpass yanıt vermedi');
+    const data=await response.json();
+    let nearest=null,nearestDistance=Infinity;
+    for(const way of (data.elements||[])) {
+      const tags=way.tags||{};
+      const geom=way.geometry||[];
+      let distance=Infinity;
+      for(let i=0;i<geom.length;i++) {
+        const d=getDistanceMeters(lat,lon,geom[i].lat,geom[i].lon);
+        if(d<distance) distance=d;
+      }
+      if(distance<nearestDistance) {nearest=tags.maxspeed;nearestDistance=distance;}
+    }
+    state.currentRoadSpeedLimit=nearest!==null && nearestDistance<=30 ? parseSpeedLimit(nearest) : '--';
+    if($('hud-road-limit')) $('hud-road-limit').textContent=state.currentRoadSpeedLimit;
+    $('page2-limit').textContent=state.currentRoadSpeedLimit==='--'?'Bilinmiyor':`${state.currentRoadSpeedLimit} km/sa`;
+  } catch(error) {
+    console.warn('Hız sınırı alınamadı:',error);
+    state.currentRoadSpeedLimit='--';
+    if($('hud-road-limit')) $('hud-road-limit').textContent='--';
+    $('page2-limit').textContent='Bilinmiyor';
+  }
+}
+const TURN_SIGNAL_DISTANCE = 59;   // m: bu mesafeden itibaren ok sinyal gibi yanıp söner
+const MANEUVER_PASS_MARGIN = 10;   // m: manevra noktası bu kadar geçilmeden ok değişmez
+function buildRouteProgress() {
+  // Rota geometrisinin kümülatif uzunluğu ve her manevranın rota üzerindeki konumu (OSRM adım mesafelerinden).
+  const g=state.routeGeometry, steps=state.routeSteps;
+  const cum=[0];
+  for(let i=1;i<g.length;i++) cum.push(cum[i-1]+getDistanceMeters(g[i-1][0],g[i-1][1],g[i][0],g[i][1]));
+  const geomLen=cum[cum.length-1]||0;
+  const stepsLen=steps.reduce((t,st)=>t+(st.distance||0),0);
+  const scale=stepsLen>0 && geomLen>0 ? geomLen/stepsLen : 1;
+  const mp=[]; let acc=0;
+  for(let i=0;i<steps.length;i++) { mp.push(acc*scale); acc+=steps[i].distance||0; }
+  state.routeCum=cum; state.routeLength=geomLen; state.maneuverProgress=mp; state.routeProgress=0;
+}
+function projectOnRoute(lat,lon) {
+  // GPS konumunu rota çizgisine izdüşürür; rota boyunca ilerleme (m) döndürür. Önce son konumun yakınında arar.
+  const g=state.routeGeometry, cum=state.routeCum;
+  if(!g||g.length<2||!cum) return null;
+  const rad=Math.PI/180, ky=111320, kx=111320*Math.cos(lat*rad);
+  const scan=(lo,hi)=>{
+    let best=null;
+    for(let i=0;i<g.length-1;i++) {
+      if(cum[i+1]<lo||cum[i]>hi) continue;
+      const ax=(g[i][1]-lon)*kx, ay=(g[i][0]-lat)*ky;
+      const bx=(g[i+1][1]-lon)*kx, by=(g[i+1][0]-lat)*ky;
+      const dx=bx-ax, dy=by-ay, den=dx*dx+dy*dy;
+      const t=den?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/den)):0;
+      const d=Math.hypot(ax+t*dx,ay+t*dy);
+      if(!best||d<best.dist) best={dist:d,progress:cum[i]+t*(cum[i+1]-cum[i])};
+    }
+    return best;
+  };
+  const last=state.routeProgress||0;
+  let best=scan(Math.max(0,last-150),last+1500);
+  if(!best||best.dist>80) { const all=scan(-Infinity,Infinity); if(all&&(!best||all.dist<best.dist)) best=all; }
+  if(!best) return null;
+  // GPS titremesi mesafeyi geri sarmasın: küçük geri sıçramaları yok say.
+  if(best.progress<last && last-best.progress<40) best.progress=last;
+  return best;
+}
+function advanceManeuver(position) {
+  const steps=state.routeSteps;
+  if(!steps.length||!state.maneuverProgress) return;
+  const proj=projectOnRoute(position.coords.latitude,position.coords.longitude);
+  if(!proj) return;
+  state.routeProgress=proj.progress;
+  const mp=state.maneuverProgress, lastIdx=steps.length-1;
+  let index=state.currentStepIndex;
+  let remaining=mp[index]-state.routeProgress;   // rota boyunca kalan yol (kuş uçuşu değil)
+  // Ok, manevra noktası gerçekten geçilmeden (MANEUVER_PASS_MARGIN) bir sonrakine geçmez.
+  while(index<lastIdx && remaining<-MANEUVER_PASS_MARGIN) {
+    index++;
+    remaining=mp[index]-state.routeProgress;
+  }
+  state.currentStepIndex=index;
+  const step=steps[index];
+  const info=getManeuverInfo(step.maneuver);
+  if(index===lastIdx && step.maneuver?.type==='arrive' && remaining<=30) {
+    speakTurkish('Hedefinize ulaştınız.');
+    stopNavigation();
+    return;
+  }
+  const sp=state.spokenKeys;
+  if(remaining<=200 && remaining>45 && !sp.has(`${index}_200`)) {
+    sp.add(`${index}_200`);
+    speakTurkish(`200 metre sonra ${info.voiceText}`);
+  } else if(remaining<=45 && index<lastIdx && !sp.has(`${index}_now`)) {
+    sp.add(`${index}_now`);
+    speakTurkish(`Şimdi ${info.voiceText}`);
+  }
+  updateStepUI(Math.max(0,remaining));
+}
+async function maybeReroute(lat,lon) {
+  const offRoute=getMinDistanceToRoute(lat,lon);
+  const now=Date.now();
+  if(offRoute>55 && now-state.lastRerouteAt>30000 && !state.isRerouting && state.endCoords) {
+    state.isRerouting=true; state.lastRerouteAt=now;
+    speakTurkish('Rotadan ayrıldınız. Yeni rota hesaplanıyor.');
+    try { await fetchAndApplyRoute([lat,lon],state.endCoords,true); }
+    catch(error) { setStatus('Yeni rota hesaplanamadı. Güvenli bir yerde durup bağlantıyı kontrol edin.',true); }
+    finally { state.isRerouting=false; }
+    return true;
+  }
+  return false;
+}
+function startLiveTracking() {
+  if(!navigator.geolocation) {setStatus('GPS desteklenmiyor.',true);return;}
+  if(state.watchId!==null) navigator.geolocation.clearWatch(state.watchId);
+  state.watchId=navigator.geolocation.watchPosition(async position=>{
+    if(!state.active) return;
+    if(!navigator.onLine) {setStatus('İnternet bağlantısı kesildi.',true);return;}
+    const lat=position.coords.latitude,lon=position.coords.longitude;
+    const speed=getCurrentSpeed(position);
+    $('speed-val').textContent=`${speed} km/sa`;
+    if($('hud-speed')) $('hud-speed').textContent=`Hız: ${speed} km/sa`;
+    updateHudMapPosition(lat,lon);
+
+    const accuracy=position.coords.accuracy || 999;
+    if(accuracy>70) {setStatus('GPS doğruluğu düşük. Konum bekleniyor...',true);return;}
+    const rerouted=await maybeReroute(lat,lon);
+    if(rerouted) return;
+    advanceManeuver(position);
+    state.lastGpsPosition={lat,lon};
+  },error=>{
+    const msg=error.code===1?'Konum izni reddedildi.':error.code===2?'GPS konumu alınamıyor.':'GPS zaman aşımı.';
+    setStatus(msg,true);
+  },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+}
+async function startNavigationFlow() {
+  if(!checkMobileAndInternet()) return;
+  if(!navigator.geolocation) { setStatus('Bu tarayıcı GPS konum hizmetini desteklemiyor.', true); return; }
+  $('start-btn').disabled=true;
+  try {
+    setStatus('Başlangıç ve hedef konumları doğrulanıyor...');
+    const origin=await resolveIfNeeded(state.startCoords,'start-input');
+    const destination=await resolveIfNeeded(state.endCoords,'end-input');
+    if(getDistanceMeters(origin[0],origin[1],destination[0],destination[1])<20) throw new Error('Başlangıç ve hedef konumu birbirine çok yakın.');
+    await fetchAndApplyRoute(origin,destination,false);
+    state.active=true;
+    keepScreenAwake();
+    switchPage('page2');
+    startLiveTracking();
+  } catch(error) {
+    if(error.name!=='AbortError') setStatus(error.message || 'Navigasyon başlatılamadı.',true);
+  } finally { $('start-btn').disabled=false; }
+}
+async function enterHudMode() {
+  switchPage('page3');
+  keepScreenAwake();
+  initHudMap();
+  try { if(document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch(_) {}
+}
+function toggleHudMirror(axis='x') {
+  const grid = document.querySelector('#page3 .hud-mirror-grid');
+  const button = $(axis === 'y' ? 'hud-mirror-vertical-toggle' : 'hud-mirror-toggle');
+  if (!grid || !button) return;
+  const className = axis === 'y' ? 'mirror-vertical' : 'mirror-horizontal';
+  const enabled = grid.classList.toggle(className);
+  button.setAttribute('aria-pressed', String(enabled));
+  const horizontal = grid.classList.contains('mirror-horizontal');
+  const vertical = grid.classList.contains('mirror-vertical');
+  grid.classList.toggle('mirror-mode', horizontal || vertical);
+  const mode = horizontal && vertical ? 'yatay ve dikey' : horizontal ? 'yatay' : vertical ? 'dikey' : 'normal';
+  setStatus(`HUD görüntü yönü: ${mode}.`);
+}
+async function toggleFullscreen() {
+  try {
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      setStatus('Bu tarayıcı tam ekran modunu desteklemiyor.', true);
+    }
+  } catch (error) {
+    setStatus('Tam ekran açılamadı. Chrome menüsünden tam ekranı deneyin.', true);
+  }
+}
+function returnToHome() {
+  stopNavigation();
+}
+async function exitHudMode() {
+  switchPage('page2');
+  try { if(document.fullscreenElement) await document.exitFullscreen(); } catch(_) {}
+  keepScreenAwake();
+}
+async function stopNavigation() {
+  state.active=false;
+  if(state.watchId!==null) {navigator.geolocation.clearWatch(state.watchId);state.watchId=null;}
+  if(state.routeRequestController) state.routeRequestController.abort();
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  await releaseWakeLock();
+  try { if(document.fullscreenElement) await document.exitFullscreen(); } catch(_) {}
+  clearHudMap();
+  state.routeSteps=[];state.routeGeometry=[];state.currentStepIndex=0;
+  state.lastSpokenKey='';state.spokenKeys=new Set();state.routeCum=null;state.maneuverProgress=null;state.routeProgress=0;state.currentRoadSpeedLimit='--';
+  $('hud-main-arrow-container').classList.remove('turn-signal');
+  $('speed-val').textContent='0 km/sa';if($('hud-speed')) $('hud-speed').textContent='Hız: 0 km/sa';
+  if($('hud-road-limit')) $('hud-road-limit').textContent='--';$('page2-limit').textContent='Bilinmiyor';
+  switchPage('page1');
+  setStatus('Navigasyon durduruldu.');
+}
+
+// Tarayıcı destekliyorsa kurulum istemini gösterir. Blob manifest/Service Worker tek HTML içinde
+// güvenilir biçimde kurulamadığından, yükleme istemi tarayıcının kendi PWA koşullarına bağlıdır.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW kaydı:', err));
+  });
+}
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  state.deferredPrompt = event;
+  const btn = $('pwa-install-btn');
+  if (btn) btn.style.display = 'flex';
+});
+async function installPWA() {
+  if (state.deferredPrompt) {
+    state.deferredPrompt.prompt();
+    const choice = await state.deferredPrompt.userChoice;
+    if (choice && choice.outcome === 'accepted') {
+      const btn = $('pwa-install-btn');
+      if (btn) btn.style.display = 'none';
+    }
+    state.deferredPrompt = null;
+  } else {
+    setStatus('Chrome sağ üst menüden (⋮) "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğini kullanın.');
+  }
+}
+window.addEventListener('appinstalled', () => {
+  const btn = $('pwa-install-btn');
+  if (btn) btn.style.display = 'none';
+  setStatus('VUnav cihazınıza uygulama olarak yüklendi.');
+});
+
+setNetworkState();
+if(!isSupportedMobile()) {
+  $('lock-title').textContent='Android cihaz gerekli';
+  $('lock-desc').textContent='VUnav Android telefonlarda ve Android tabletlerde çalışır. Android cihazınızdan açın.';
+  $('system-lock-screen').style.display='flex';
+}
+if(!navigator.onLine) checkMobileAndInternet();
+</script>
+</body>
+</html>
