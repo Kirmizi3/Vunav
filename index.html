@@ -766,6 +766,12 @@ body{background:#03060b;color:#f8fbff}
 }
 #page3 #hud-route-map .leaflet-control-attribution a{color:#fff!important}
 #page3 #hud-route-map .leaflet-control-zoom{display:none}
+#page3 #hud-route-map .leaflet-control-scale{margin:4px 0 0 4px!important}
+#page3 #hud-route-map .leaflet-control-scale-line{
+  background:#000c!important;color:#fff!important;
+  border:2px solid #fff!important;border-top:none!important;
+  font:700 8px/1.15 Arial,sans-serif!important;padding:1px 4px!important;text-shadow:none!important;
+}
 #page3 .hud-map-legend{
   position:absolute;z-index:500;left:4px;right:4px;bottom:4px;
   display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
@@ -781,8 +787,8 @@ body{background:#03060b;color:#f8fbff}
   background:#fff;box-shadow:0 0 0 2px #fff8;
 }
 #page3 .hud-map-marker.current{
-  width:10px;height:10px;background:#39aaff;border-color:#fff;
-  box-shadow:0 0 0 2px #39aaff88;
+  width:12px;height:12px;background:#39aaff;border-color:#fff;
+  box-shadow:0 0 0 3px #39aaff99,0 0 10px #39aaff;
 }
 #page3 .hud-map-marker.endpoint{
   display:grid;place-items:center;width:19px;height:19px;border:2px solid #000;
@@ -793,6 +799,119 @@ body{background:#03060b;color:#f8fbff}
   #page3 .hud-map-legend{font-size:9px;gap:10px}
 }
 
+/* Bilingual TR / DE language switcher */
+#page1 .head-meta-row{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:9px;
+}
+#page1 .head-meta-row .network-pill{margin-top:0;}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:2px;padding:2px;
+  border:1px solid #ffffff30;border-radius:30px;background:#ffffff0b;
+}
+.lang-switch button{
+  border:0;background:transparent;color:#aab6c5;font-size:.7rem;font-weight:800;
+  letter-spacing:.6px;padding:4px 10px;border-radius:20px;cursor:pointer;line-height:1.1;
+}
+.lang-switch button.active{
+  background:#39aaff;color:#03101c;box-shadow:0 0 10px #39aaff55;
+}
+#page2 .lang-pill-btn{
+  border:1px solid #ffffff45;background:#111c2a;color:#fff;border-radius:7px;
+  padding:3px 9px;font-size:.72rem;font-weight:800;letter-spacing:.5px;cursor:pointer;white-space:nowrap;
+}
+#page3 .hud-control.lang{width:34px;min-width:34px;padding:0;text-align:center;font-weight:900;}
+@media (max-width:390px){
+  #page3 .hud-control.lang{width:30px;min-width:30px;}
+}
+@media (min-width:700px){
+  #page3 .hud-control.lang{width:42px;min-width:42px;}
+}
+@media (orientation:landscape) and (max-height:430px){
+  #page1 .head-meta-row{margin-top:3px;gap:6px;}
+  .lang-switch button{padding:3px 8px;font-size:.64rem;}
+}
+
+/* HUD-optimized solid high-contrast directional arrows & green roundabout exit indicator */
+#page2 #nav-arrow-container .crystal-svg-large,
+#page3 .hud-svg-main,
+#page3 .hud-svg-next{
+  fill:none!important;
+  stroke:none!important;
+  padding:4%;
+  box-sizing:border-box;
+  overflow:visible;
+  filter:drop-shadow(0 0 8px rgba(255,255,255,.55)) drop-shadow(0 0 20px rgba(255,255,255,.22))!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large path,
+#page3 .hud-svg-main path,
+#page3 .hud-svg-next path{
+  fill:none!important;
+  stroke:none!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-arrow-fill,
+#page3 .hud-svg-main .hud-arrow-fill,
+#page3 .hud-svg-next .hud-arrow-fill{
+  fill:#ffffff!important;
+  stroke:#ffffff!important;
+  stroke-width:1.6px!important;
+  stroke-linejoin:round!important;
+  stroke-linecap:round!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-arrow-ghost,
+#page3 .hud-svg-main .hud-arrow-ghost,
+#page3 .hud-svg-next .hud-arrow-ghost{
+  fill:rgba(255,255,255,.28)!important;
+  stroke:rgba(255,255,255,.28)!important;
+  stroke-width:1.2px!important;
+  stroke-linejoin:round!important;
+  stroke-linecap:round!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-ra-base,
+#page3 .hud-svg-main .hud-ra-base,
+#page3 .hud-svg-next .hud-ra-base{
+  fill:none!important;
+  stroke:rgba(255,255,255,.32)!important;
+  stroke-width:6.2px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-ra-exit-path,
+#page3 .hud-svg-main .hud-ra-exit-path,
+#page3 .hud-svg-next .hud-ra-exit-path{
+  fill:none!important;
+  stroke:#2dff6e!important;
+  stroke-width:9.2px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  filter:drop-shadow(0 0 6px rgba(45,255,110,.88))!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-ra-exit-head,
+#page3 .hud-svg-main .hud-ra-exit-head,
+#page3 .hud-svg-next .hud-ra-exit-head{
+  fill:#2dff6e!important;
+  stroke:#2dff6e!important;
+  stroke-width:1.6px!important;
+  stroke-linejoin:round!important;
+  filter:drop-shadow(0 0 6px rgba(45,255,110,.88))!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-ra-num,
+#page3 .hud-svg-main .hud-ra-num,
+#page3 .hud-svg-next .hud-ra-num{
+  fill:#2dff6e!important;
+  stroke:none!important;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  font-size:19px!important;
+  font-weight:900!important;
+  filter:drop-shadow(0 0 5px rgba(45,255,110,.75))!important;
+}
+#page2 #nav-arrow-container .crystal-svg-large .hud-arrive-dot,
+#page3 .hud-svg-main .hud-arrive-dot,
+#page3 .hud-svg-next .hud-arrive-dot{
+  fill:#2dff6e!important;
+  stroke:none!important;
+  filter:drop-shadow(0 0 6px rgba(45,255,110,.9))!important;
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 </head>
@@ -800,26 +919,36 @@ body{background:#03060b;color:#f8fbff}
 <div id="system-lock-screen">
   <h2 id="lock-title">VUnav kullanılamıyor</h2>
   <p id="lock-desc">Bu navigasyon Android telefon veya tablet ve internet bağlantısı gerektirir.</p>
+  <div class="lang-switch" role="group" aria-label="Dil / Sprache" style="margin-top:16px">
+    <button type="button" data-lang-btn="tr" onclick="setLanguage('tr')">TR</button>
+    <button type="button" data-lang-btn="de" onclick="setLanguage('de')">DE</button>
+  </div>
 </div>
 
 <section id="page1" class="page active">
   <div class="landing-shell">
     <header class="brand-head">
       <div class="brand-mark"><span>VU</span>nav</div>
-      <div class="brand-subtitle">AKILLI NAVİGASYON</div>
-      <div class="network-pill" id="network-badge">Bağlantı kontrol ediliyor</div>
+      <div class="brand-subtitle" id="brand-subtitle">AKILLI NAVİGASYON</div>
+      <div class="head-meta-row">
+        <div class="network-pill" id="network-badge">Bağlantı kontrol ediliyor</div>
+        <div class="lang-switch" role="group" aria-label="Dil / Sprache">
+          <button type="button" data-lang-btn="tr" onclick="setLanguage('tr')">TR</button>
+          <button type="button" data-lang-btn="de" onclick="setLanguage('de')">DE</button>
+        </div>
+      </div>
     </header>
     <div id="mazda-showcase" class="landing-hero" aria-label="VUnav akıllı navigasyon tanıtım alanı">
       <div class="hero-glow hero-glow-one"></div>
       <div class="hero-glow hero-glow-two"></div>
       <div class="hero-copy">
-        <div class="hero-kicker"><span class="hero-live-dot"></span> AKILLI SÜRÜŞ DENEYİMİ</div>
-        <div class="hero-title">Yolun <span>kontrolü</span><br>seninle.</div>
-        <p class="hero-description">Canlı GPS takibi, akıllı rota hesaplama ve net sesli yönlendirme. Her yolculukta yanında.</p>
+        <div class="hero-kicker" id="hero-kicker"><span class="hero-live-dot"></span> AKILLI SÜRÜŞ DENEYİMİ</div>
+        <div class="hero-title" id="hero-title">Yolun <span>kontrolü</span><br>seninle.</div>
+        <p class="hero-description" id="hero-description">Canlı GPS takibi, akıllı rota hesaplama ve net sesli yönlendirme. Her yolculukta yanında.</p>
         <div class="hero-capabilities">
-          <div class="hero-capability"><span>⌖</span><b>CANLI GPS</b></div>
-          <div class="hero-capability"><span>↗</span><b>AKILLI ROTA</b></div>
-          <div class="hero-capability"><span>◖))</span><b>SESLİ REHBER</b></div>
+          <div class="hero-capability"><span>⌖</span><b id="cap-gps">CANLI GPS</b></div>
+          <div class="hero-capability"><span>↗</span><b id="cap-route">AKILLI ROTA</b></div>
+          <div class="hero-capability"><span>◖))</span><b id="cap-voice">SESLİ REHBER</b></div>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -832,51 +961,51 @@ body{background:#03060b;color:#f8fbff}
           <circle cx="72" cy="260" r="18" stroke="#39aaff" stroke-opacity=".35" stroke-width="2"/><circle cx="245" cy="0" r="18" stroke="#39e75b" stroke-opacity=".35" stroke-width="2"/>
         </svg>
         <div class="hero-map-pin"><span>➤</span></div>
-        <div class="hero-route-tag"><small>ROTA HAZIR</small><b>En iyi güzergâh</b><span>Canlı trafik destekli</span></div>
-        <div class="hero-signal"><i></i><i></i><i></i><span>GPS AKTİF</span></div>
+        <div class="hero-route-tag"><small id="hero-tag-small">ROTA HAZIR</small><b id="hero-tag-title">En iyi güzergâh</b><span id="hero-tag-sub">Canlı trafik destekli</span></div>
+        <div class="hero-signal"><i></i><i></i><i></i><span id="hero-signal-label">GPS AKTİF</span></div>
       </div>
     </div>
     <div class="route-card">
-      <div class="route-card-title"><span class="title-dot"></span> YENİ ROTA</div>
+      <div class="route-card-title" id="route-card-title"><span class="title-dot"></span> YENİ ROTA</div>
       <div class="form-group route-field start-field">
-        <label for="start-input">BAŞLANGIÇ</label>
-        <div class="field-wrap"><span class="field-pin blue-pin">●</span><input id="start-input" type="text" autocomplete="off" placeholder="Başlangıç konumunu gir" oninput="handleSearchInput('start')"><button class="field-action" type="button" onclick="useCurrentLocation()" aria-label="GPS konumumu al">◎</button></div>
+        <label for="start-input" id="start-label">BAŞLANGIÇ</label>
+        <div class="field-wrap"><span class="field-pin blue-pin">●</span><input id="start-input" type="text" autocomplete="off" placeholder="Başlangıç konumunu gir" oninput="handleSearchInput('start')"><button class="field-action" id="start-gps-inline-btn" type="button" onclick="useCurrentLocation()" aria-label="GPS konumumu al">◎</button></div>
         <div id="start-suggestions" class="suggestions-list"></div>
       </div>
       <div class="form-group route-field end-field">
-        <label for="end-input">HEDEF</label>
+        <label for="end-input" id="end-label">HEDEF</label>
         <div class="field-wrap"><span class="field-pin green-pin">●</span><input id="end-input" type="text" autocomplete="off" placeholder="Hedef konumunu gir" oninput="handleSearchInput('end')"><span class="field-action field-end-icon">⌖</span></div>
         <div id="end-suggestions" class="suggestions-list"></div>
       </div>
-      <button class="btn btn-gps gps-wide" onclick="useCurrentLocation()"><span class="gps-symbol">◎</span><span><b>MEVCUT KONUMU KULLAN</b><small>GPS ile konumunu al</small></span></button>
-      <button class="btn btn-start" id="start-btn" onclick="startNavigationFlow()"><span class="start-symbol">➤</span><span><b>NAVİGASYONU BAŞLAT</b><small>Canlı rota oluştur ve başlat</small></span></button>
+      <button class="btn btn-gps gps-wide" onclick="useCurrentLocation()"><span class="gps-symbol">◎</span><span><b id="gps-btn-title">MEVCUT KONUMU KULLAN</b><small id="gps-btn-sub">GPS ile konumunu al</small></span></button>
+      <button class="btn btn-start" id="start-btn" onclick="startNavigationFlow()"><span class="start-symbol">➤</span><span><b id="start-btn-title">NAVİGASYONU BAŞLAT</b><small id="start-btn-sub">Canlı rota oluştur ve başlat</small></span></button>
     </div>
-    <nav class="landing-actions" aria-label="Hızlı işlemler">
-      <button onclick="enterHudMode()"><span>◉</span><b>HUD MODU</b></button>
-      <button onclick="toggleFullscreen()"><span>⛶</span><b>TAM EKRAN</b></button>
-      <button onclick="toggleVoice()"><span>◖))</span><b>SESLİ YÖNLENDİRME</b></button>
+    <nav class="landing-actions" id="landing-actions" aria-label="Hızlı işlemler">
+      <button onclick="enterHudMode()"><span>◉</span><b id="action-hud">HUD MODU</b></button>
+      <button onclick="toggleFullscreen()"><span>⛶</span><b id="action-fullscreen">TAM EKRAN</b></button>
+      <button onclick="toggleVoice()"><span>◖))</span><b id="action-voice">SESLİ YÖNLENDİRME</b></button>
     </nav>
-        <button id="pwa-install-btn" class="btn btn-install" type="button" onclick="installPWA()" style="display:none;margin:0;min-height:46px;justify-content:center;align-items:center;gap:8px;background:linear-gradient(110deg,#1f6feb,#39aaff);color:#fff;box-shadow:0 6px 20px #1f6feb44;"><span>⬇</span><b>UYGULAMAYI YÜKLE (CHROME / ANDROID)</b></button>
+        <button id="pwa-install-btn" class="btn btn-install" type="button" onclick="installPWA()" style="display:none;margin:0;min-height:46px;justify-content:center;align-items:center;gap:8px;background:linear-gradient(110deg,#1f6feb,#39aaff);color:#fff;box-shadow:0 6px 20px #1f6feb44;"><span>⬇</span><b id="install-btn-label">UYGULAMAYI YÜKLE (CHROME / ANDROID)</b></button>
     <div id="status-msg" role="status" aria-live="polite"></div>
-    <p class="landing-foot"><span>ⓘ</span> İnternet bağlantısı ve konum izni gereklidir.</p>
+    <p class="landing-foot" id="landing-foot"><span>ⓘ</span> İnternet bağlantısı ve konum izni gereklidir.</p>
   </div>
 </section>
 
 <section id="page2" class="page">
   <div class="nav-container">
-    <div class="top-bar"><span>Kalan: <b id="total-dist">-- km</b></span><span>Süre: <b id="total-time">-- dk</b></span></div>
+    <div class="top-bar"><span><span id="page2-rem-label">Kalan:</span> <b id="total-dist">-- km</b></span><button type="button" id="page2-lang-btn" class="lang-pill-btn" onclick="toggleLanguage()" aria-label="Dil değiştir / Sprache wechseln">TR</button><span><span id="page2-time-label">Süre:</span> <b id="total-time">-- dk</b></span></div>
     <div class="arrow-box">
       <div id="nav-arrow-container" aria-label="Ana navigasyon yön işareti"></div>
       <div class="distance-next" id="step-dist">-- m</div>
     </div>
     <div class="bottom-stats">
-      <div class="stat-box"><span>ARAÇ HIZI</span><strong id="speed-val">0 km/sa</strong></div>
-      <div class="stat-box"><span>YOL LİMİTİ</span><strong id="page2-limit">Bilinmiyor</strong></div>
+      <div class="stat-box"><span id="page2-speed-label">ARAÇ HIZI</span><strong id="speed-val">0 km/sa</strong></div>
+      <div class="stat-box"><span id="page2-limit-label">YOL LİMİTİ</span><strong id="page2-limit">Bilinmiyor</strong></div>
     </div>
     <div class="nav-controls">
-      <button class="btn btn-hud" onclick="enterHudMode()">🚘 HUD</button>
-      <button class="btn btn-back" onclick="toggleFullscreen()">⛶ Tam ekran</button>
-      <button class="btn btn-back" onclick="stopNavigation()">✖ Bitir</button>
+      <button class="btn btn-hud" id="page2-hud-btn" onclick="enterHudMode()">🚘 HUD</button>
+      <button class="btn btn-back" id="page2-fs-btn" onclick="toggleFullscreen()">⛶ Tam ekran</button>
+      <button class="btn btn-back" id="page2-stop-btn" onclick="stopNavigation()">✖ Bitir</button>
     </div>
     <div id="status-msg-nav" class="small-note" aria-live="polite"></div>
   </div>
@@ -884,30 +1013,31 @@ body{background:#03060b;color:#f8fbff}
 
 <section id="page3" class="page">
   <div class="hud-controls">
-    <button class="hud-control home" onclick="returnToHome()" aria-label="Ana ekrana dön" title="Ana ekrana dön">⌂</button>
-    <button class="hud-control fullscreen" onclick="toggleFullscreen()" aria-label="Tam ekranı aç veya kapat" title="Tam ekran">⛶</button>
+    <button class="hud-control home" id="hud-home-btn" onclick="returnToHome()" aria-label="Ana ekrana dön" title="Ana ekrana dön">⌂</button>
+    <button class="hud-control fullscreen" id="hud-fs-btn" onclick="toggleFullscreen()" aria-label="Tam ekranı aç veya kapat" title="Tam ekran">⛶</button>
     <button class="hud-control mirror" id="hud-mirror-toggle" onclick="toggleHudMirror('x')" aria-label="HUD görüntüsünü yatay aynala" title="Yatay ayna" aria-pressed="false">⇄</button>
     <button class="hud-control mirror" id="hud-mirror-vertical-toggle" onclick="toggleHudMirror('y')" aria-label="HUD görüntüsünü dikey aynala" title="Dikey ayna" aria-pressed="false">⇅</button>
-    <button class="hud-control hud-audio" onclick="toggleVoice()" aria-label="Sesli yönlendirmeyi aç veya kapat" title="Sesli yönlendirme">◖))</button>
-    <button class="hud-control exit" onclick="exitHudMode()" aria-label="HUD modundan çık" title="HUD modundan çık">✕</button>
+    <button class="hud-control lang" id="hud-lang-btn" onclick="toggleLanguage()" aria-label="Dil değiştir / Sprache wechseln" title="Dil / Sprache">TR</button>
+    <button class="hud-control hud-audio" id="hud-audio-btn" onclick="toggleVoice()" aria-label="Sesli yönlendirmeyi aç veya kapat" title="Sesli yönlendirme">◖))</button>
+    <button class="hud-control exit" id="hud-exit-btn" onclick="exitHudMode()" aria-label="HUD modundan çık" title="HUD modundan çık">✕</button>
   </div>
   <div class="hud-mirror-grid">
     <div class="hud-left-main">
-      <div class="hud-main-caption" aria-hidden="true">ANA YÖN</div>
+      <div class="hud-main-caption" id="hud-main-caption" aria-hidden="true">ANA YÖN</div>
       <div id="hud-main-arrow-container"></div>
       <div class="main-dist hud-distance-tag" id="hud-main-dist">-- m</div>
       <div class="hud-main-hint" id="hud-main-hint" aria-hidden="true">ROTAYI TAKİP EDİN</div>
     </div>
     <div class="hud-right-column">
       <div class="hud-right-top">
-        <div class="hud-green-caption" aria-hidden="true">SONRAKİ DÖNÜŞ</div>
+        <div class="hud-green-caption" id="hud-green-caption" aria-hidden="true">SONRAKİ DÖNÜŞ</div>
         <div id="hud-next-arrow-container"></div>
         <div class="next-dist-only hud-distance-tag" id="hud-next-dist">-- m</div>
-        <div class="hud-next-hint" aria-hidden="true">SONRAKİ MANEVRA</div>
+        <div class="hud-next-hint" id="hud-next-hint" aria-hidden="true">SONRAKİ MANEVRA</div>
       </div>
-      <div class="hud-right-bottom hud-map-panel" aria-label="Canlı güzergâh haritası">
+      <div class="hud-right-bottom hud-map-panel" id="hud-map-panel" aria-label="Canlı güzergâh haritası">
         <div id="hud-route-map" role="application" aria-label="Başlangıç, hedef ve sürüş güzergâhı haritası"></div>
-        <div class="hud-map-legend"><span><i class="legend-route"></i> Rota</span><span><i class="legend-point"></i> Başlangıç / Hedef</span></div>
+        <div class="hud-map-legend" id="hud-map-legend"><span><i class="legend-route"></i> Rota</span><span><i class="legend-point"></i> Başlangıç / Hedef</span></div>
       </div>
     </div>
   </div>
@@ -918,28 +1048,435 @@ body{background:#03060b;color:#f8fbff}
 
 // VUnav tek HTML dosyasıdır. OSRM rota talimatları ve Leaflet tabanlı HUD haritası sunar.
 const $ = id => document.getElementById(id);
+
+function detectInitialLanguage() {
+  try {
+    const saved = localStorage.getItem('vunav_lang');
+    if (saved === 'tr' || saved === 'de') return saved;
+  } catch (_) {}
+  const browserLang = (navigator.language || (navigator.languages && navigator.languages[0]) || 'tr').toLowerCase();
+  return browserLang.startsWith('de') ? 'de' : 'tr';
+}
+
+const I18N = {
+  tr: {
+    pageTitle: 'VUnav | Kristal HUD Navigasyon',
+    metaDesc: 'VUnav Android için internet tabanlı GPS navigasyon sistemi.',
+    brandSubtitle: 'AKILLI NAVİGASYON',
+    netOnline: '📡 İnternet bağlantısı var • GPS hazır',
+    netOffline: '⚠ İnternet bağlantısı yok',
+    heroAria: 'VUnav akıllı navigasyon tanıtım alanı',
+    heroKickerHtml: '<span class="hero-live-dot"></span> AKILLI SÜRÜŞ DENEYİMİ',
+    heroTitleHtml: 'Yolun <span>kontrolü</span><br>seninle.',
+    heroDesc: 'Canlı GPS takibi, akıllı rota hesaplama ve net sesli yönlendirme. Her yolculukta yanında.',
+    capGps: 'CANLI GPS',
+    capRoute: 'AKILLI ROTA',
+    capVoice: 'SESLİ REHBER',
+    heroTagSmall: 'ROTA HAZIR',
+    heroTagTitle: 'En iyi güzergâh',
+    heroTagSub: 'Canlı trafik destekli',
+    heroSignal: 'GPS AKTİF',
+    routeCardTitleHtml: '<span class="title-dot"></span> YENİ ROTA',
+    startLabel: 'BAŞLANGIÇ',
+    startPlaceholder: 'Başlangıç konumunu gir',
+    startGpsAria: 'GPS konumumu al',
+    endLabel: 'HEDEF',
+    endPlaceholder: 'Hedef konumunu gir',
+    gpsBtnTitle: 'MEVCUT KONUMU KULLAN',
+    gpsBtnSub: 'GPS ile konumunu al',
+    startBtnTitle: 'NAVİGASYONU BAŞLAT',
+    startBtnSub: 'Canlı rota oluştur ve başlat',
+    actionsAria: 'Hızlı işlemler',
+    actionHud: 'HUD MODU',
+    actionFullscreen: 'TAM EKRAN',
+    actionVoice: 'SESLİ YÖNLENDİRME',
+    installBtn: 'UYGULAMAYI YÜKLE (CHROME / ANDROID)',
+    landingFootHtml: '<span>ⓘ</span> İnternet bağlantısı ve konum izni gereklidir.',
+    remLabel: 'Kalan:',
+    timeLabel: 'Süre:',
+    minUnit: 'dk',
+    navArrowAria: 'Ana navigasyon yön işareti',
+    speedLabel: 'ARAÇ HIZI',
+    limitLabel: 'YOL LİMİTİ',
+    speedUnit: 'km/sa',
+    limitUnknown: 'Bilinmiyor',
+    hudBtn: '🚘 HUD',
+    fsBtn: '⛶ Tam ekran',
+    stopBtn: '✖ Bitir',
+    hudHomeTitle: 'Ana ekrana dön',
+    hudFsAria: 'Tam ekranı aç veya kapat',
+    hudFsTitle: 'Tam ekran',
+    hudMirrorXAria: 'HUD görüntüsünü yatay aynala',
+    hudMirrorXTitle: 'Yatay ayna',
+    hudMirrorYAria: 'HUD görüntüsünü dikey aynala',
+    hudMirrorYTitle: 'Dikey ayna',
+    hudLangAria: 'Dil değiştir',
+    hudLangTitle: 'Dil: Türkçe (DE için dokunun)',
+    hudAudioAria: 'Sesli yönlendirmeyi aç veya kapat',
+    hudAudioTitle: 'Sesli yönlendirme',
+    hudExitTitle: 'HUD modundan çık',
+    hudMainCaption: 'ANA YÖN',
+    hudMainHint: 'ROTAYI TAKİP EDİN',
+    hudGreenCaption: 'SONRAKİ DÖNÜŞ',
+    hudNextHint: 'SONRAKİ MANEVRA',
+    hudMapPanelAria: 'Canlı güzergâh haritası',
+    hudMapAria: 'Başlangıç, hedef ve sürüş güzergâhı haritası',
+    hudLegendHtml: '<span><i class="legend-route"></i> Rota</span><span><i class="legend-point"></i> Başlangıç / Hedef</span>',
+    mapStartLetter: 'B',
+    mapEndLetter: 'H',
+    mapStartTooltip: 'BAŞLANGIÇ',
+    mapEndTooltip: 'HEDEF',
+    mapLoadErrorHtml: '<div style="position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#fff;font:10px Arial;background:#000">Harita yüklenemedi.<br>İnternet bağlantısını kontrol edin.</div>',
+    lockAndroidTitle: 'Android cihaz gerekli',
+    lockAndroidDesc: 'VUnav Android telefonlarda ve Android tabletlerde çalışır. Android cihazınızdan açın.',
+    lockOfflineTitle: 'İnternet bağlantısı gerekli',
+    lockOfflineDesc: 'Adres arama ve rota hesaplama için Wi-Fi veya mobil veriyi açın.',
+    offlineNavStatus: 'İnternet kesildi. Rota güncellemesi durdu.',
+    voiceOn: 'Sesli yönlendirme açık.',
+    voiceOff: 'Sesli yönlendirme kapalı.',
+    langChangedStatus: 'Dil Türkçe olarak ayarlandı.',
+    langChangedVoice: 'Sesli yönlendirme Türkçe.',
+    wakeLockUnsupported: 'Ekranın kapanmasını engelleme bu tarayıcıda desteklenmiyor. Chrome üzerinden açık tutma iznini kontrol edin.',
+    searchNeedInternet: 'Adres aramak için internet bağlantısı gerekli.',
+    noAddressFound: 'Adres bulunamadı.',
+    searchServerUnreachable: 'Adres arama sunucusuna erişilemedi. Biraz sonra tekrar deneyin.',
+    geocodeNoResponse: 'Adres arama servisi yanıt vermedi.',
+    geocodeNotFound: v => `"${v}" konumu bulunamadı.`,
+    missingPoints: 'Başlangıç ve hedef konumlarını girin.',
+    gpsUnsupported: 'Bu tarayıcı GPS konum hizmetini desteklemiyor.',
+    gpsFetching: 'GPS konumu alınıyor...',
+    gpsLabel: (lat, lon) => `GPS konumum (${lat.toFixed(5)}, ${lon.toFixed(5)})`,
+    gpsAcquired: 'GPS konumu alındı.',
+    gpsErr1: 'Konum izni reddedildi. Android ayarlarından tarayıcıya konum izni verin.',
+    gpsErr2: 'GPS konumu alınamadı. Telefonun konum servisini ve açık alanı kontrol edin.',
+    gpsErr3: 'GPS isteği zaman aşımına uğradı. Tekrar deneyin.',
+    gpsErrDefault: 'GPS konumu alınamadı.',
+    leafletLoadErr: 'Harita kütüphanesi yüklenemedi.',
+    leafletNetErr: 'Harita kütüphanesi internetten yüklenemedi.',
+    noInternetErr: 'İnternet bağlantısı yok.',
+    reroutingStatus: 'Alternatif rota hesaplanıyor...',
+    routingStatus: 'Sürüş rotası hesaplanıyor...',
+    routeServerErr: status => `Rota sunucusu yanıt vermedi (HTTP ${status}).`,
+    routeNotFound: 'Bu noktalar arasında sürüş rotası bulunamadı.',
+    routeStepsErr: 'Rota talimatları alınamadı.',
+    routeVoiceNew: 'Yeni rota oluşturuldu. ',
+    routeVoiceStart: 'Navigasyon başlatıldı. ',
+    rerouteVoice: 'Rotadan ayrıldınız. Yeni rota hesaplanıyor.',
+    rerouteFailed: 'Yeni rota hesaplanamadı. Güvenli bir yerde durup bağlantıyı kontrol edin.',
+    gpsNotSupportedShort: 'GPS desteklenmiyor.',
+    internetLostShort: 'İnternet bağlantısı kesildi.',
+    lowAccuracy: 'GPS doğruluğu düşük. Konum bekleniyor...',
+    gpsWatchErr1: 'Konum izni reddedildi.',
+    gpsWatchErr2: 'GPS konumu alınamıyor.',
+    gpsWatchErr3: 'GPS zaman aşımı.',
+    validatingPoints: 'Başlangıç ve hedef konumları doğrulanıyor...',
+    pointsTooClose: 'Başlangıç ve hedef konumu birbirine çok yakın.',
+    navStartFailed: 'Navigasyon başlatılamadı.',
+    hudSpeedPrefix: 'Hız: ',
+    mirrorBoth: 'yatay ve dikey',
+    mirrorX: 'yatay',
+    mirrorY: 'dikey',
+    mirrorNormal: 'normal',
+    mirrorStatus: m => `HUD görüntü yönü: ${m}.`,
+    fsUnsupported: 'Bu tarayıcı tam ekran modunu desteklemiyor.',
+    fsError: 'Tam ekran açılamadı. Chrome menüsünden tam ekranı deneyin.',
+    navStopped: 'Navigasyon durduruldu.',
+    pwaManualInstall: 'Chrome sağ üst menüden (⋮) "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğini kullanın.',
+    pwaInstalled: 'VUnav cihazınıza uygulama olarak yüklendi.',
+    acceptLang: 'tr,de,en',
+    ttsLang: 'tr-TR'
+  },
+  de: {
+    pageTitle: 'VUnav | Kristall HUD Navigation',
+    metaDesc: 'VUnav internetbasiertes GPS-Navigationssystem für Android.',
+    brandSubtitle: 'SMARTE NAVIGATION',
+    netOnline: '📡 Internetverbindung aktiv • GPS bereit',
+    netOffline: '⚠ Keine Internetverbindung',
+    heroAria: 'VUnav Smart-Navigation Übersicht',
+    heroKickerHtml: '<span class="hero-live-dot"></span> SMARTES FAHRERLEBNIS',
+    heroTitleHtml: 'Volle <span>Kontrolle</span><br>auf jeder Fahrt.',
+    heroDesc: 'Live-GPS-Tracking, smarte Routenberechnung und klare Sprachführung. Auf jeder Fahrt an deiner Seite.',
+    capGps: 'LIVE-GPS',
+    capRoute: 'SMARTE ROUTE',
+    capVoice: 'SPRACHFÜHRUNG',
+    heroTagSmall: 'ROUTE BEREIT',
+    heroTagTitle: 'Beste Route',
+    heroTagSub: 'Mit Live-Verkehrsdaten',
+    heroSignal: 'GPS AKTIV',
+    routeCardTitleHtml: '<span class="title-dot"></span> NEUE ROUTE',
+    startLabel: 'START',
+    startPlaceholder: 'Startadresse eingeben',
+    startGpsAria: 'Meinen GPS-Standort abrufen',
+    endLabel: 'ZIEL',
+    endPlaceholder: 'Zieladresse eingeben',
+    gpsBtnTitle: 'AKTUELLEN STANDORT NUTZEN',
+    gpsBtnSub: 'Standort per GPS abrufen',
+    startBtnTitle: 'NAVIGATION STARTEN',
+    startBtnSub: 'Live-Route berechnen und starten',
+    actionsAria: 'Schnellaktionen',
+    actionHud: 'HUD-MODUS',
+    actionFullscreen: 'VOLLBILD',
+    actionVoice: 'SPRACHANSAGE',
+    installBtn: 'APP INSTALLIEREN (CHROME / ANDROID)',
+    landingFootHtml: '<span>ⓘ</span> Internetverbindung und Standortfreigabe erforderlich.',
+    remLabel: 'Rest:',
+    timeLabel: 'Dauer:',
+    minUnit: 'Min.',
+    navArrowAria: 'Haupt-Richtungspfeil',
+    speedLabel: 'GESCHWINDIGKEIT',
+    limitLabel: 'TEMPOLIMIT',
+    speedUnit: 'km/h',
+    limitUnknown: 'Unbekannt',
+    hudBtn: '🚘 HUD',
+    fsBtn: '⛶ Vollbild',
+    stopBtn: '✖ Beenden',
+    hudHomeTitle: 'Zur Startseite',
+    hudFsAria: 'Vollbild umschalten',
+    hudFsTitle: 'Vollbild',
+    hudMirrorXAria: 'HUD horizontal spiegeln',
+    hudMirrorXTitle: 'Horizontal spiegeln',
+    hudMirrorYAria: 'HUD vertikal spiegeln',
+    hudMirrorYTitle: 'Vertikal spiegeln',
+    hudLangAria: 'Sprache wechseln',
+    hudLangTitle: 'Sprache: Deutsch (für TR tippen)',
+    hudAudioAria: 'Sprachführung ein-/ausschalten',
+    hudAudioTitle: 'Sprachführung',
+    hudExitTitle: 'HUD-Modus beenden',
+    hudMainCaption: 'HAUPTRICHTUNG',
+    hudMainHint: 'ROUTE FOLGEN',
+    hudGreenCaption: 'NÄCHSTES MANÖVER',
+    hudNextHint: 'DANACH',
+    hudMapPanelAria: 'Live-Routenkarte',
+    hudMapAria: 'Karte mit Start, Ziel und Fahrroute',
+    hudLegendHtml: '<span><i class="legend-route"></i> Route</span><span><i class="legend-point"></i> Start / Ziel</span>',
+    mapStartLetter: 'S',
+    mapEndLetter: 'Z',
+    mapStartTooltip: 'START',
+    mapEndTooltip: 'ZIEL',
+    mapLoadErrorHtml: '<div style="position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#fff;font:10px Arial;background:#000">Karte konnte nicht geladen werden.<br>Bitte Internetverbindung prüfen.</div>',
+    lockAndroidTitle: 'Android-Gerät erforderlich',
+    lockAndroidDesc: 'VUnav funktioniert auf Android-Smartphones und Android-Tablets. Bitte auf einem Android-Gerät öffnen.',
+    lockOfflineTitle: 'Internetverbindung erforderlich',
+    lockOfflineDesc: 'Schalten Sie WLAN oder mobile Daten für die Adresssuche und Routenberechnung ein.',
+    offlineNavStatus: 'Internetverbindung unterbrochen. Routenaktualisierung gestoppt.',
+    voiceOn: 'Sprachführung aktiviert.',
+    voiceOff: 'Sprachführung deaktiviert.',
+    langChangedStatus: 'Sprache auf Deutsch eingestellt.',
+    langChangedVoice: 'Sprachführung auf Deutsch.',
+    wakeLockUnsupported: 'Bildschirm-Wachhalten wird von diesem Browser nicht unterstützt. Berechtigung in Chrome prüfen.',
+    searchNeedInternet: 'Für die Adresssuche ist eine Internetverbindung erforderlich.',
+    noAddressFound: 'Keine Adresse gefunden.',
+    searchServerUnreachable: 'Adresssuchdienst nicht erreichbar. Bitte später erneut versuchen.',
+    geocodeNoResponse: 'Adresssuchdienst hat nicht geantwortet.',
+    geocodeNotFound: v => `Ort "${v}" wurde nicht gefunden.`,
+    missingPoints: 'Bitte Start- und Zieladresse eingeben.',
+    gpsUnsupported: 'Dieser Browser unterstützt kein GPS.',
+    gpsFetching: 'GPS-Standort wird abgerufen...',
+    gpsLabel: (lat, lon) => `Mein GPS-Standort (${lat.toFixed(5)}, ${lon.toFixed(5)})`,
+    gpsAcquired: 'GPS-Standort erfasst.',
+    gpsErr1: 'Standortzugriff verweigert. Bitte Standortberechtigung in den Android-Einstellungen erlauben.',
+    gpsErr2: 'GPS-Standort nicht verfügbar. Standortdienst und Empfang im Freien prüfen.',
+    gpsErr3: 'GPS-Zeitüberschreitung. Bitte erneut versuchen.',
+    gpsErrDefault: 'GPS-Standort konnte nicht abgerufen werden.',
+    leafletLoadErr: 'Kartenbibliothek konnte nicht geladen werden.',
+    leafletNetErr: 'Kartenbibliothek konnte nicht aus dem Internet geladen werden.',
+    noInternetErr: 'Keine Internetverbindung.',
+    reroutingStatus: 'Alternative Route wird berechnet...',
+    routingStatus: 'Fahrroute wird berechnet...',
+    routeServerErr: status => `Routenserver hat nicht geantwortet (HTTP ${status}).`,
+    routeNotFound: 'Zwischen diesen Punkten wurde keine Fahrroute gefunden.',
+    routeStepsErr: 'Routenanweisungen konnten nicht geladen werden.',
+    routeVoiceNew: 'Neue Route berechnet. ',
+    routeVoiceStart: 'Navigation gestartet. ',
+    rerouteVoice: 'Sie haben die Route verlassen. Neue Route wird berechnet.',
+    rerouteFailed: 'Neue Route konnte nicht berechnet werden. Sicher anhalten und Verbindung prüfen.',
+    gpsNotSupportedShort: 'GPS nicht unterstützt.',
+    internetLostShort: 'Internetverbindung verloren.',
+    lowAccuracy: 'GPS-Genauigkeit gering. Warte auf Position...',
+    gpsWatchErr1: 'Standortzugriff verweigert.',
+    gpsWatchErr2: 'GPS-Position nicht verfügbar.',
+    gpsWatchErr3: 'GPS-Zeitüberschreitung.',
+    validatingPoints: 'Start- und Zielposition werden geprüft...',
+    pointsTooClose: 'Start- und Zielpunkt liegen zu dicht beieinander.',
+    navStartFailed: 'Navigation konnte nicht gestartet werden.',
+    hudSpeedPrefix: 'Tempo: ',
+    mirrorBoth: 'horizontal und vertikal',
+    mirrorX: 'horizontal',
+    mirrorY: 'vertikal',
+    mirrorNormal: 'normal',
+    mirrorStatus: m => `HUD-Ausrichtung: ${m}.`,
+    fsUnsupported: 'Vollbildmodus wird von diesem Browser nicht unterstützt.',
+    fsError: 'Vollbild konnte nicht geöffnet werden. Bitte über das Chrome-Menü aktivieren.',
+    navStopped: 'Navigation beendet.',
+    pwaManualInstall: 'Im Chrome-Menü (⋮) oben rechts "Zum Startbildschirm hinzufügen" oder "App installieren" wählen.',
+    pwaInstalled: 'VUnav wurde als App auf Ihrem Gerät installiert.',
+    acceptLang: 'de,tr,en',
+    ttsLang: 'de-DE'
+  }
+};
+
 const state = {
+  lang: detectInitialLanguage(),
   startCoords:null, endCoords:null, routeSteps:[], routeGeometry:[],
   currentStepIndex:0, watchId:null, searchTimers:{start:null,end:null}, searchControllers:{start:null,end:null},
   isRerouting:false, lastSpokenKey:"", wakeLock:null, deferredPrompt:null,
   lastLimitCheckTime:0, currentRoadSpeedLimit:"--", lastLimitPosition:null,
   lastRerouteAt:0, lastGpsPosition:null, lastStepDistance:Infinity,
   routeRequestController:null, active:false, lastVoiceAt:0,
-  routeCum:null, routeLength:0, maneuverProgress:null, routeProgress:0, spokenKeys:new Set(), hudMap:null, hudRouteLayer:null, hudStartMarker:null, hudEndMarker:null, hudCurrentMarker:null, hudTileLayer:null, hudTileFallbackAttempted:false, leafletPromise:null
+  routeCum:null, routeLength:0, maneuverProgress:null, routeProgress:0, spokenKeys:new Set(), hudMap:null, hudRouteLayer:null, hudStartMarker:null, hudEndMarker:null, hudCurrentMarker:null, hudTileLayer:null, hudTileFallbackAttempted:false, leafletPromise:null,
+  hudAutoZoomActive:false, lastHudZoomAt:0,
+  lastTotalDistanceMeters:null, lastTotalDurationSec:null, lastSpeedKmh:0, startIsCurrentGps:false, lockReason:null
 };
+
+function t(key, ...args) {
+  const dict = I18N[state.lang] || I18N.tr;
+  const val = dict[key];
+  return typeof val === 'function' ? val(...args) : val;
+}
+
 const NAV_ICONS = {
-  straight:'<svg viewBox="0 0 100 100"><path d="M50 90 V28 M25 53 L50 25 L75 53"/></svg>',
-  right:'<svg viewBox="0 0 100 100"><path d="M28 90 V48 Q28 28 48 28 H78 M58 8 L80 28 L58 48"/></svg>',
-  left:'<svg viewBox="0 0 100 100"><path d="M72 90 V48 Q72 28 52 28 H22 M42 8 L20 28 L42 48"/></svg>',
-  slightRight:'<svg viewBox="0 0 100 100"><path d="M30 90 V58 L70 18 M46 18 H70 V42"/></svg>',
-  slightLeft:'<svg viewBox="0 0 100 100"><path d="M70 90 V58 L30 18 M54 18 H30 V42"/></svg>',
-  sharpRight:'<svg viewBox="0 0 100 100"><path d="M25 90 V38 Q25 18 45 18 H78 M58 2 L80 18 L58 36"/></svg>',
-  sharpLeft:'<svg viewBox="0 0 100 100"><path d="M75 90 V38 Q75 18 55 18 H22 M42 2 L20 18 L42 36"/></svg>',
-  uturn:'<svg viewBox="0 0 100 100"><path d="M28 90 V42 Q28 12 58 12 Q85 12 85 42 V65 M65 45 L85 67 L98 45"/></svg>',
-  roundabout:'<svg viewBox="0 0 100 100"><path d="M50 25 A27 27 0 1 0 77 52 M77 52 L58 48 M77 52 L72 32 M50 5 L50 18"/></svg>',
-  merge:'<svg viewBox="0 0 100 100"><path d="M50 90 V25 M20 90 L50 60 M30 60 H50 V80 M30 5 L50 25 L70 5"/></svg>',
-  arrive:'<svg viewBox="0 0 100 100"><path d="M25 90 V10 M25 15 H78 L65 35 L78 55 H25"/></svg>'
+  straight:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M41 94 V41 L21 46 L50 7 L79 46 L59 41 V94 Z"/></svg>',
+  right:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M22 94 V46 Q22 20 48 20 H72 L67 6 L94 28 L67 50 L72 36 H48 Q38 36 38 46 V94 Z"/></svg>',
+  left:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M78 94 V46 Q78 20 52 20 H28 L33 6 L6 28 L33 50 L28 36 H52 Q62 36 62 46 V94 Z"/></svg>',
+  slightRight:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M26 94 V60 Q26 55 30 51 L65 18 L52 12 L88 8 L84 44 L77 31 L44 63 Q42 65 42 68 V94 Z"/></svg>',
+  slightLeft:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M74 94 V60 Q74 55 70 51 L35 18 L48 12 L12 8 L16 44 L23 31 L56 63 Q58 65 58 68 V94 Z"/></svg>',
+  sharpRight:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M16 94 V34 Q16 12 38 12 Q52 12 62 22 L80 42 L88 30 L92 66 L56 60 L66 51 L48 31 Q42 25 36 25 Q30 25 30 34 V94 Z"/></svg>',
+  sharpLeft:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M84 94 V34 Q84 12 62 12 Q48 12 38 22 L20 42 L12 30 L8 66 L44 60 L34 51 L52 31 Q58 25 64 25 Q70 25 70 34 V94 Z"/></svg>',
+  uturn:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M65 94 V36 A15 15 0 0 0 35 36 V56 H45 L28 84 L11 56 H21 V36 A29 29 0 0 1 79 36 V94 Z"/></svg>',
+  forkRight:'<svg viewBox="0 0 100 100"><path class="hud-arrow-ghost" d="M26 94 V30 H17 L33 8 L49 30 H40 V94 Z"/><path class="hud-arrow-fill" d="M26 94 V62 Q26 56 31 51 L65 19 L53 12 L89 9 L84 45 L77 32 L44 63 Q42 65 42 68 V94 Z"/></svg>',
+  forkLeft:'<svg viewBox="0 0 100 100"><path class="hud-arrow-ghost" d="M74 94 V30 H83 L67 8 L51 30 H60 V94 Z"/><path class="hud-arrow-fill" d="M74 94 V62 Q74 56 69 51 L35 19 L47 12 L11 9 L16 45 L23 32 L56 63 Q58 65 58 68 V94 Z"/></svg>',
+  roundabout:'<svg viewBox="0 0 100 100"><circle class="hud-ra-base" cx="50" cy="48" r="20"/><path class="hud-ra-exit-path" d="M50 92 V68 A20 20 0 0 0 50 28 V13"/><polygon class="hud-ra-exit-head" points="50,3 62,20 50,15 38,20"/></svg>',
+  merge:'<svg viewBox="0 0 100 100"><path class="hud-arrow-ghost" d="M20 92 L44 62 L54 68 L32 94 Z"/><path class="hud-arrow-fill" d="M41 94 V41 L21 46 L50 7 L79 46 L59 41 V94 Z"/></svg>',
+  arrive:'<svg viewBox="0 0 100 100"><path class="hud-arrow-fill" d="M50 8 C31 8 17 22 17 40 C17 63 50 93 50 93 C50 93 83 63 83 40 C83 22 69 8 50 8 Z M50 53 A13 13 0 1 1 50 27 A13 13 0 1 1 50 53 Z"/><circle class="hud-arrive-dot" cx="50" cy="40" r="8"/></svg>'
 };
+
+function applyLanguage(lang = state.lang) {
+  state.lang = lang === 'de' ? 'de' : 'tr';
+  try { localStorage.setItem('vunav_lang', state.lang); } catch (_) {}
+  document.documentElement.lang = state.lang;
+  document.title = t('pageTitle');
+  const descMeta = document.querySelector('meta[name="description"]');
+  if (descMeta) descMeta.setAttribute('content', t('metaDesc'));
+
+  document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+    const active = btn.getAttribute('data-lang-btn') === state.lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+  const langUpper = state.lang.toUpperCase();
+  if ($('page2-lang-btn')) $('page2-lang-btn').textContent = langUpper;
+  if ($('hud-lang-btn')) {
+    $('hud-lang-btn').textContent = langUpper;
+    $('hud-lang-btn').setAttribute('aria-label', t('hudLangAria'));
+    $('hud-lang-btn').setAttribute('title', t('hudLangTitle'));
+  }
+
+  $('brand-subtitle').textContent = t('brandSubtitle');
+  $('mazda-showcase').setAttribute('aria-label', t('heroAria'));
+  $('hero-kicker').innerHTML = t('heroKickerHtml');
+  $('hero-title').innerHTML = t('heroTitleHtml');
+  $('hero-description').textContent = t('heroDesc');
+  $('cap-gps').textContent = t('capGps');
+  $('cap-route').textContent = t('capRoute');
+  $('cap-voice').textContent = t('capVoice');
+  $('hero-tag-small').textContent = t('heroTagSmall');
+  $('hero-tag-title').textContent = t('heroTagTitle');
+  $('hero-tag-sub').textContent = t('heroTagSub');
+  $('hero-signal-label').textContent = t('heroSignal');
+
+  $('route-card-title').innerHTML = t('routeCardTitleHtml');
+  $('start-label').textContent = t('startLabel');
+  $('start-input').placeholder = t('startPlaceholder');
+  $('start-gps-inline-btn').setAttribute('aria-label', t('startGpsAria'));
+  $('end-label').textContent = t('endLabel');
+  $('end-input').placeholder = t('endPlaceholder');
+  $('gps-btn-title').textContent = t('gpsBtnTitle');
+  $('gps-btn-sub').textContent = t('gpsBtnSub');
+  $('start-btn-title').textContent = t('startBtnTitle');
+  $('start-btn-sub').textContent = t('startBtnSub');
+  $('landing-actions').setAttribute('aria-label', t('actionsAria'));
+  $('action-hud').textContent = t('actionHud');
+  $('action-fullscreen').textContent = t('actionFullscreen');
+  $('action-voice').textContent = t('actionVoice');
+  $('install-btn-label').textContent = t('installBtn');
+  $('landing-foot').innerHTML = t('landingFootHtml');
+
+  if (state.startIsCurrentGps && state.startCoords) {
+    $('start-input').value = t('gpsLabel', state.startCoords[0], state.startCoords[1]);
+  }
+
+  $('page2-rem-label').textContent = t('remLabel');
+  $('page2-time-label').textContent = t('timeLabel');
+  $('nav-arrow-container').setAttribute('aria-label', t('navArrowAria'));
+  $('page2-speed-label').textContent = t('speedLabel');
+  $('page2-limit-label').textContent = t('limitLabel');
+  $('page2-hud-btn').textContent = t('hudBtn');
+  $('page2-fs-btn').textContent = t('fsBtn');
+  $('page2-stop-btn').textContent = t('stopBtn');
+
+  $('total-dist').textContent = state.lastTotalDistanceMeters !== null
+    ? `${(state.lastTotalDistanceMeters / 1000).toFixed(1)} km` : '-- km';
+  $('total-time').textContent = state.lastTotalDurationSec !== null
+    ? `${Math.round(state.lastTotalDurationSec / 60)} ${t('minUnit')}` : `-- ${t('minUnit')}`;
+  $('speed-val').textContent = `${state.lastSpeedKmh || 0} ${t('speedUnit')}`;
+  $('page2-limit').textContent = state.currentRoadSpeedLimit === '--'
+    ? t('limitUnknown') : `${state.currentRoadSpeedLimit} ${t('speedUnit')}`;
+
+  $('hud-home-btn').setAttribute('aria-label', t('hudHomeTitle'));
+  $('hud-home-btn').setAttribute('title', t('hudHomeTitle'));
+  $('hud-fs-btn').setAttribute('aria-label', t('hudFsAria'));
+  $('hud-fs-btn').setAttribute('title', t('hudFsTitle'));
+  $('hud-mirror-toggle').setAttribute('aria-label', t('hudMirrorXAria'));
+  $('hud-mirror-toggle').setAttribute('title', t('hudMirrorXTitle'));
+  $('hud-mirror-vertical-toggle').setAttribute('aria-label', t('hudMirrorYAria'));
+  $('hud-mirror-vertical-toggle').setAttribute('title', t('hudMirrorYTitle'));
+  $('hud-audio-btn').setAttribute('aria-label', t('hudAudioAria'));
+  $('hud-audio-btn').setAttribute('title', t('hudAudioTitle'));
+  $('hud-exit-btn').setAttribute('aria-label', t('hudExitTitle'));
+  $('hud-exit-btn').setAttribute('title', t('hudExitTitle'));
+  $('hud-main-caption').textContent = t('hudMainCaption');
+  $('hud-main-hint').textContent = t('hudMainHint');
+  $('hud-green-caption').textContent = t('hudGreenCaption');
+  $('hud-next-hint').textContent = t('hudNextHint');
+  $('hud-map-panel').setAttribute('aria-label', t('hudMapPanelAria'));
+  $('hud-route-map').setAttribute('aria-label', t('hudMapAria'));
+  $('hud-map-legend').innerHTML = t('hudLegendHtml');
+  if ($('hud-speed')) $('hud-speed').textContent = `${t('hudSpeedPrefix')}${state.lastSpeedKmh || 0} ${t('speedUnit')}`;
+
+  if (state.hudMap && window.L) {
+    if (state.hudStartMarker) {
+      state.hudStartMarker.setIcon(makeHudMapIcon('start'));
+      state.hudStartMarker.unbindTooltip().bindTooltip(t('mapStartTooltip'), {permanent:false, direction:'top'});
+    }
+    if (state.hudEndMarker) {
+      state.hudEndMarker.setIcon(makeHudMapIcon('end'));
+      state.hudEndMarker.unbindTooltip().bindTooltip(t('mapEndTooltip'), {permanent:false, direction:'top'});
+    }
+  }
+
+  if (state.lockReason === 'android') {
+    $('lock-title').textContent = t('lockAndroidTitle');
+    $('lock-desc').textContent = t('lockAndroidDesc');
+  } else if (state.lockReason === 'offline') {
+    $('lock-title').textContent = t('lockOfflineTitle');
+    $('lock-desc').textContent = t('lockOfflineDesc');
+  }
+
+  setNetworkState();
+  if (state.routeSteps.length) updateStepUI(state.latestDistanceToNext);
+}
+
+function setLanguage(lang, announce = true) {
+  const next = lang === 'de' ? 'de' : 'tr';
+  if (next === state.lang) return;
+  applyLanguage(next);
+  setStatus(t('langChangedStatus'));
+  if (announce && state.voiceEnabled !== false) speakText(t('langChangedVoice'));
+}
+
+function toggleLanguage() {
+  setLanguage(state.lang === 'tr' ? 'de' : 'tr', true);
+}
 
 function setStatus(message, isError=false) {
   const el = $('status-msg');
@@ -949,7 +1486,7 @@ function setStatus(message, isError=false) {
 }
 function setNetworkState() {
   const online = navigator.onLine;
-  $('network-badge').textContent = online ? '📡 İnternet bağlantısı var • GPS hazır' : '⚠ İnternet bağlantısı yok';
+  $('network-badge').textContent = online ? t('netOnline') : t('netOffline');
   $('network-badge').style.borderColor = online ? '#fff' : '#ff7777';
 }
 function isSupportedMobile() {
@@ -962,24 +1499,27 @@ function isSupportedMobile() {
 }
 function checkMobileAndInternet() {
   if (!isSupportedMobile()) {
-    $('lock-title').textContent = 'Android cihaz gerekli';
-    $('lock-desc').textContent = 'VUnav Android telefonlarda ve Android tabletlerde çalışır. Android cihazınızdan açın.';
+    state.lockReason = 'android';
+    $('lock-title').textContent = t('lockAndroidTitle');
+    $('lock-desc').textContent = t('lockAndroidDesc');
     $('system-lock-screen').style.display = 'flex';
     return false;
   }
   if (!navigator.onLine) {
-    $('lock-title').textContent = 'İnternet bağlantısı gerekli';
-    $('lock-desc').textContent = 'Adres arama ve rota hesaplama için Wi-Fi veya mobil veriyi açın.';
+    state.lockReason = 'offline';
+    $('lock-title').textContent = t('lockOfflineTitle');
+    $('lock-desc').textContent = t('lockOfflineDesc');
     $('system-lock-screen').style.display = 'flex';
     return false;
   }
+  state.lockReason = null;
   $('system-lock-screen').style.display = 'none';
   return true;
 }
-window.addEventListener('online', () => { setNetworkState(); $('system-lock-screen').style.display='none'; });
+window.addEventListener('online', () => { setNetworkState(); state.lockReason = null; $('system-lock-screen').style.display='none'; });
 window.addEventListener('offline', () => {
   setNetworkState();
-  if (state.active) setStatus('İnternet kesildi. Rota güncellemesi durdu.', true);
+  if (state.active) setStatus(t('offlineNavStatus'), true);
   else checkMobileAndInternet();
 });
 
@@ -987,8 +1527,65 @@ function switchPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   $(pageId).classList.add('active');
 }
-function getSvgHtml(iconKey, cssClass) {
-  const svg = NAV_ICONS[iconKey] || NAV_ICONS.straight;
+function normalizeSignedAngle(deg) {
+  return ((deg + 540) % 360) - 180;
+}
+function isRoundaboutType(type = '') {
+  return type === 'roundabout' || type === 'rotary' || type === 'roundabout turn' || type === 'exit roundabout' || type === 'exit rotary';
+}
+function buildRoundaboutSvg(meta) {
+  const cx = 50, cy = 48, r = 20;
+  const leftHand = meta?.drivingSide === 'left';
+  let navAngle = Number.isFinite(meta?.exitAngleDeg) ? meta.exitAngleDeg : 0;
+  const spanRaw = leftHand
+    ? ((navAngle + 180) % 360 + 360) % 360
+    : ((180 - navAngle) % 360 + 360) % 360;
+  if (spanRaw < 28) navAngle = leftHand ? 152 : -152;
+  const span = leftHand
+    ? ((navAngle + 180) % 360 + 360) % 360
+    : ((180 - navAngle) % 360 + 360) % 360;
+  const largeArc = span > 180 ? 1 : 0;
+  const sweep = leftHand ? 1 : 0;
+
+  const rad = navAngle * Math.PI / 180;
+  const ux = Math.sin(rad), uy = -Math.cos(rad);
+  const px = -uy, py = ux;
+  const ex = (cx + r * ux).toFixed(1), ey = (cy + r * uy).toFixed(1);
+  const ax = (cx + 35 * ux).toFixed(1), ay = (cy + 35 * uy).toFixed(1);
+  const tipX = (cx + 45 * ux).toFixed(1), tipY = (cy + 45 * uy).toFixed(1);
+  const w1X = (cx + 28 * ux + 12 * px).toFixed(1), w1Y = (cy + 28 * uy + 12 * py).toFixed(1);
+  const notchX = (cx + 33 * ux).toFixed(1), notchY = (cy + 33 * uy).toFixed(1);
+  const w2X = (cx + 28 * ux - 12 * px).toFixed(1), w2Y = (cy + 28 * uy - 12 * py).toFixed(1);
+
+  const stubsSource = (meta?.otherAnglesDeg && meta.otherAnglesDeg.length)
+    ? meta.otherAnglesDeg
+    : [90, 0, -90];
+  const stubs = [];
+  for (const ang of stubsSource) {
+    if (Math.abs(normalizeSignedAngle(ang - navAngle)) < 26) continue;
+    if (Math.abs(Math.abs(normalizeSignedAngle(ang)) - 180) < 22) continue;
+    if (stubs.some(s => Math.abs(normalizeSignedAngle(s - ang)) < 24)) continue;
+    stubs.push(ang);
+  }
+  const stubsSvg = stubs.map(ang => {
+    const ar = ang * Math.PI / 180;
+    const sx = Math.sin(ar), sy = -Math.cos(ar);
+    return `<path class="hud-ra-base" d="M${(cx + r * sx).toFixed(1)} ${(cy + r * sy).toFixed(1)} L${(cx + 32 * sx).toFixed(1)} ${(cy + 32 * sy).toFixed(1)}"/>`;
+  }).join('');
+
+  const exitLabel = meta?.exitNum ? `<text class="hud-ra-num" x="50" y="54" text-anchor="middle">${meta.exitNum}</text>` : '';
+  return `<svg viewBox="0 0 100 100">` +
+    `<circle class="hud-ra-base" cx="${cx}" cy="${cy}" r="${r}"/>` +
+    stubsSvg +
+    `<path class="hud-ra-exit-path" d="M50 92 V68 A${r} ${r} 0 ${largeArc} ${sweep} ${ex} ${ey} L${ax} ${ay}"/>` +
+    `<polygon class="hud-ra-exit-head" points="${tipX},${tipY} ${w1X},${w1Y} ${notchX},${notchY} ${w2X},${w2Y}"/>` +
+    exitLabel +
+    `</svg>`;
+}
+function getSvgHtml(iconKey, cssClass, roundaboutMeta=null) {
+  const svg = (iconKey === 'roundabout' && roundaboutMeta)
+    ? buildRoundaboutSvg(roundaboutMeta)
+    : (NAV_ICONS[iconKey] || NAV_ICONS.straight);
   return svg.replace('<svg', `<svg class="${cssClass}" role="img" aria-hidden="true"`);
 }
 
@@ -997,22 +1594,26 @@ function toggleVoice() {
   const button = document.querySelector('.hud-audio');
   if (button) button.textContent = state.voiceEnabled ? '◖))' : '◖×';
   if (!state.voiceEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-  setStatus(state.voiceEnabled ? 'Sesli yönlendirme açık.' : 'Sesli yönlendirme kapalı.');
+  setStatus(state.voiceEnabled ? t('voiceOn') : t('voiceOff'));
 }
-function speakTurkish(message) {
+function speakText(message) {
   if (state.voiceEnabled === false || !('speechSynthesis' in window) || !message) return;
   try {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(message);
-    utterance.lang = 'tr-TR';
+    const targetLang = t('ttsLang');
+    const langPrefix = state.lang === 'de' ? /^de(-|_)/i : /^tr(-|_)/i;
+    utterance.lang = targetLang;
     utterance.rate = 0.96;
     utterance.pitch = 1.03;
     const voices = window.speechSynthesis.getVoices();
-    const trVoice = voices.find(v => /^tr(-|_)/i.test(v.lang));
-    if (trVoice) utterance.voice = trVoice;
+    const matchedVoice = voices.find(v => langPrefix.test(v.lang));
+    if (matchedVoice) utterance.voice = matchedVoice;
     window.speechSynthesis.speak(utterance);
   } catch (e) { console.warn('Ses motoru:', e); }
 }
+const speakTurkish = speakText;
+
 async function keepScreenAwake() {
   if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
   if (state.wakeLock) return;
@@ -1029,7 +1630,7 @@ async function keepScreenAwake() {
     }, {once:true});
   } catch (err) {
     console.warn('Ekran açık tutma kilidi alınamadı:', err);
-    if (state.active) setStatus('Ekranın kapanmasını engelleme bu tarayıcıda desteklenmiyor. Chrome üzerinden açık tutma iznini kontrol edin.', true);
+    if (state.active) setStatus(t('wakeLockUnsupported'), true);
   }
 }
 document.addEventListener('visibilitychange', () => {
@@ -1043,13 +1644,13 @@ async function releaseWakeLock() {
 }
 
 function handleSearchInput(type) {
-  if (!navigator.onLine) { setStatus('Adres aramak için internet bağlantısı gerekli.', true); return; }
+  if (!navigator.onLine) { setStatus(t('searchNeedInternet'), true); return; }
   clearTimeout(state.searchTimers[type]);
   if (state.searchControllers[type]) state.searchControllers[type].abort();
   const input = $(`${type}-input`);
   const list = $(`${type}-suggestions`);
   const query = input.value.trim();
-  if (type === 'start') state.startCoords = null;
+  if (type === 'start') { state.startCoords = null; state.startIsCurrentGps = false; }
   else state.endCoords = null;
   if (query.length < 3) { list.style.display='none'; return; }
   state.searchTimers[type] = setTimeout(() => searchAddress(type, query), 1000);
@@ -1059,9 +1660,9 @@ async function searchAddress(type, query) {
   const controller = new AbortController();
   state.searchControllers[type] = controller;
   try {
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=tr,de,en&q=${encodeURIComponent(query)}`;
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=5&accept-language=${t('acceptLang')}&q=${encodeURIComponent(query)}`;
     const response = await fetch(url, {signal:controller.signal, headers:{'Accept':'application/json'}});
-    if (!response.ok) throw new Error(`Adres sunucusu HTTP ${response.status}`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const results = await response.json();
     if (state.searchControllers[type] !== controller) return;
     list.replaceChildren();
@@ -1073,19 +1674,20 @@ async function searchAddress(type, query) {
         $(`${type}-input`).value = place.display_name;
         const coords = [Number(place.lat), Number(place.lon)];
         if (!Number.isFinite(coords[0]) || !Number.isFinite(coords[1])) return;
-        if (type === 'start') state.startCoords = coords; else state.endCoords = coords;
+        if (type === 'start') { state.startCoords = coords; state.startIsCurrentGps = false; }
+        else state.endCoords = coords;
         list.style.display='none';
       });
       list.appendChild(item);
     });
     if (!results.length) {
       const empty = document.createElement('div');
-      empty.className='suggestion-item'; empty.textContent='Adres bulunamadı.';
+      empty.className='suggestion-item'; empty.textContent=t('noAddressFound');
       list.appendChild(empty);
     }
     list.style.display='block';
   } catch (error) {
-    if (error.name !== 'AbortError') setStatus('Adres arama sunucusuna erişilemedi. Biraz sonra tekrar deneyin.', true);
+    if (error.name !== 'AbortError') setStatus(t('searchServerUnreachable'), true);
   }
 }
 document.addEventListener('click', event => {
@@ -1105,36 +1707,37 @@ function parseCoordinates(value) {
 async function geocodeAddress(value) {
   const coords = parseCoordinates(value);
   if (coords) return coords;
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=tr,de,en&q=${encodeURIComponent(value)}`;
+  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=${t('acceptLang')}&q=${encodeURIComponent(value)}`;
   const response = await fetch(url);
-  if (!response.ok) throw new Error('Adres arama servisi yanıt vermedi.');
+  if (!response.ok) throw new Error(t('geocodeNoResponse'));
   const data = await response.json();
-  if (!data.length) throw new Error(`"${value}" konumu bulunamadı.`);
+  if (!data.length) throw new Error(t('geocodeNotFound', value));
   return [Number(data[0].lat), Number(data[0].lon)];
 }
 async function resolveIfNeeded(coords, inputId) {
   if (coords) return coords;
   const value = $(inputId).value.trim();
-  if (!value) throw new Error('Başlangıç ve hedef konumlarını girin.');
+  if (!value) throw new Error(t('missingPoints'));
   return geocodeAddress(value);
 }
 function useCurrentLocation() {
   if (!checkMobileAndInternet()) return;
-  if (!navigator.geolocation) { setStatus('Bu tarayıcı GPS konum hizmetini desteklemiyor.', true); return; }
-  setStatus('GPS konumu alınıyor...');
+  if (!navigator.geolocation) { setStatus(t('gpsUnsupported'), true); return; }
+  setStatus(t('gpsFetching'));
   navigator.geolocation.getCurrentPosition(position => {
     const lat = position.coords.latitude, lon = position.coords.longitude;
     state.startCoords = [lat, lon];
-    $('start-input').value = `GPS konumum (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+    state.startIsCurrentGps = true;
+    $('start-input').value = t('gpsLabel', lat, lon);
     $('start-suggestions').style.display='none';
-    setStatus('GPS konumu alındı.');
+    setStatus(t('gpsAcquired'));
   }, error => {
     const messages = {
-      1:'Konum izni reddedildi. Android ayarlarından tarayıcıya konum izni verin.',
-      2:'GPS konumu alınamadı. Telefonun konum servisini ve açık alanı kontrol edin.',
-      3:'GPS isteği zaman aşımına uğradı. Tekrar deneyin.'
+      1:t('gpsErr1'),
+      2:t('gpsErr2'),
+      3:t('gpsErr3')
     };
-    setStatus(messages[error.code] || 'GPS konumu alınamadı.', true);
+    setStatus(messages[error.code] || t('gpsErrDefault'), true);
   }, {enableHighAccuracy:true, timeout:20000, maximumAge:5000});
 }
 
@@ -1146,16 +1749,68 @@ function loadLeafletForHudMap() {
     const script=document.createElement('script');
     script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
     script.crossOrigin='';
-    script.onload=()=>window.L?resolve():reject(new Error('Harita kütüphanesi yüklenemedi.'));
-    script.onerror=()=>reject(new Error('Harita kütüphanesi internetten yüklenemedi.'));
+    script.onload=()=>window.L?resolve():reject(new Error(t('leafletLoadErr')));
+    script.onerror=()=>reject(new Error(t('leafletNetErr')));
     document.head.appendChild(script);
   });
   return state.leafletPromise;
 }
 function makeHudMapIcon(kind='point') {
-  if(kind==='current') return L.divIcon({className:'',html:'<div class="hud-map-marker current"></div>',iconSize:[10,10],iconAnchor:[5,5]});
-  const letter=kind==='start'?'B':'H';
+  if(kind==='current') return L.divIcon({className:'',html:'<div class="hud-map-marker current"></div>',iconSize:[12,12],iconAnchor:[6,6]});
+  const letter=kind==='start'?t('mapStartLetter'):t('mapEndLetter');
   return L.divIcon({className:'',html:`<div class="hud-map-marker endpoint">${letter}</div>`,iconSize:[19,19],iconAnchor:[9.5,9.5]});
+}
+const HUD_PROXIMITY_BASE_MPP = 0.85; // ~50 m / 200 ft ölçek yakınlığı
+const HUD_AUTOZOOM_ON_KMH = 50;
+const HUD_AUTOZOOM_OFF_KMH = 47;
+function getHudTargetZoom(lat, speedKmh=0) {
+  const safeLat = Number.isFinite(lat) ? Math.max(-85, Math.min(85, lat)) : 41;
+  const spd = Number.isFinite(speedKmh) ? Math.max(0, speedKmh) : 0;
+  if (spd > HUD_AUTOZOOM_ON_KMH) state.hudAutoZoomActive = true;
+  else if (spd <= HUD_AUTOZOOM_OFF_KMH) state.hudAutoZoomActive = false;
+
+  const baseRawZoom = Math.log2((156543.03392 * Math.cos(safeLat * Math.PI / 180)) / HUD_PROXIMITY_BASE_MPP);
+  const baseZoom = Math.max(13, Math.min(18.5, Math.round(baseRawZoom * 4) / 4));
+  if (!state.hudAutoZoomActive) return baseZoom;
+
+  const excess = Math.max(0, spd - HUD_AUTOZOOM_ON_KMH);
+  const zoomOutSteps = Math.min(3.5, Math.log2(1 + excess * 0.09));
+  const rawZoom = Math.max(13, baseZoom - zoomOutSteps);
+  return Math.round(rawZoom * 4) / 4;
+}
+function getHudFollowPoint() {
+  if (state.lastGpsPosition && Number.isFinite(state.lastGpsPosition.lat) && Number.isFinite(state.lastGpsPosition.lon)) {
+    return [state.lastGpsPosition.lat, state.lastGpsPosition.lon];
+  }
+  if (Array.isArray(state.startCoords) && state.startCoords.length === 2) {
+    return [state.startCoords[0], state.startCoords[1]];
+  }
+  return null;
+}
+function centerHudMap(animate=false, forceZoom=false) {
+  if (!state.hudMap || !window.L) return;
+  const point = getHudFollowPoint();
+  if (!point) return;
+  if (!state.hudCurrentMarker) {
+    state.hudCurrentMarker = L.marker(point, {icon:makeHudMapIcon('current'), zIndexOffset:1000}).addTo(state.hudMap);
+  } else {
+    state.hudCurrentMarker.setLatLng(point);
+  }
+  const desiredZoom = getHudTargetZoom(point[0], state.lastSpeedKmh || 0);
+  const currentZoom = state.hudMap.getZoom();
+  const now = Date.now();
+  let applyZoom = desiredZoom;
+  if (!forceZoom && Number.isFinite(currentZoom)) {
+    const diff = Math.abs(desiredZoom - currentZoom);
+    if (diff < 0.25 || (now - state.lastHudZoomAt < 1200 && diff < 0.75)) {
+      applyZoom = currentZoom;
+    } else {
+      state.lastHudZoomAt = now;
+    }
+  } else {
+    state.lastHudZoomAt = now;
+  }
+  state.hudMap.setView(point, applyZoom, {animate});
 }
 async function initHudMap() {
   const el=$('hud-route-map');
@@ -1163,7 +1818,11 @@ async function initHudMap() {
   try {
     await loadLeafletForHudMap();
     if(!state.hudMap) {
-      state.hudMap=L.map(el,{zoomControl:false,attributionControl:true,preferCanvas:true,zoomSnap:.25});
+      state.hudMap=L.map(el,{
+        zoomControl:false,attributionControl:true,preferCanvas:true,zoomSnap:.25,
+        dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false
+      });
+      L.control.scale({position:'topleft',metric:true,imperial:true,maxWidth:84}).addTo(state.hudMap);
       // Almanya odaklı OSM karo sunucusu. İlk kaynak hata verirse CARTO yedek kaynağına geç.
       state.hudTileFallbackAttempted=false;
       state.hudTileLayer=L.tileLayer('https://tile.openstreetmap.de/{z}/{x}/{y}.png',{
@@ -1184,22 +1843,27 @@ async function initHudMap() {
     }).addTo(state.hudMap);
     if(state.hudStartMarker) state.hudMap.removeLayer(state.hudStartMarker);
     if(state.hudEndMarker) state.hudMap.removeLayer(state.hudEndMarker);
-    state.hudStartMarker=L.marker(state.startCoords,{icon:makeHudMapIcon('start')}).addTo(state.hudMap).bindTooltip('BAŞLANGIÇ',{permanent:false,direction:'top'});
-    state.hudEndMarker=L.marker(state.endCoords,{icon:makeHudMapIcon('end')}).addTo(state.hudMap).bindTooltip('HEDEF',{permanent:false,direction:'top'});
-    if(state.lastGpsPosition) updateHudMapPosition(state.lastGpsPosition.lat,state.lastGpsPosition.lon);
-    state.hudMap.fitBounds(state.hudRouteLayer.getBounds(),{padding:[12,12],maxZoom:16,animate:false});
-    setTimeout(()=>state.hudMap?.invalidateSize({pan:false}),120);
+    state.hudStartMarker=L.marker(state.startCoords,{icon:makeHudMapIcon('start')}).addTo(state.hudMap).bindTooltip(t('mapStartTooltip'),{permanent:false,direction:'top'});
+    state.hudEndMarker=L.marker(state.endCoords,{icon:makeHudMapIcon('end')}).addTo(state.hudMap).bindTooltip(t('mapEndTooltip'),{permanent:false,direction:'top'});
+    centerHudMap(false, true);
+    setTimeout(()=>{
+      state.hudMap?.invalidateSize({pan:false});
+      centerHudMap(false, true);
+    },120);
   } catch(error) {
     console.warn('HUD haritası açılamadı:',error);
-    el.innerHTML='<div style="position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#fff;font:10px Arial;background:#000">Harita yüklenemedi.<br>İnternet bağlantısını kontrol edin.</div>';
+    el.innerHTML=t('mapLoadErrorHtml');
   }
 }
-function updateHudMapPosition(lat,lon) {
+function updateHudMapPosition(lat,lon,speedKmh=state.lastSpeedKmh) {
   if(!state.hudMap || !window.L || !Number.isFinite(lat) || !Number.isFinite(lon)) return;
   const point=[lat,lon];
+  state.lastGpsPosition = {lat, lon};
+  if (Number.isFinite(speedKmh)) state.lastSpeedKmh = speedKmh;
   if(!state.hudCurrentMarker) {
     state.hudCurrentMarker=L.marker(point,{icon:makeHudMapIcon('current'),zIndexOffset:1000}).addTo(state.hudMap);
   } else state.hudCurrentMarker.setLatLng(point);
+  centerHudMap(true, false);
 }
 function clearHudMap() {
   if(state.hudMap) {
@@ -1208,23 +1872,32 @@ function clearHudMap() {
     });
   }
   state.hudRouteLayer=state.hudStartMarker=state.hudEndMarker=state.hudCurrentMarker=null;
+  state.hudAutoZoomActive=false;
+  state.lastHudZoomAt=0;
 }
+function refreshHudMapLayout() {
+  if (!state.hudMap || !$('page3')?.classList.contains('active')) return;
+  state.hudMap.invalidateSize({pan:false});
+  centerHudMap(false, false);
+}
+window.addEventListener('resize', () => setTimeout(refreshHudMapLayout, 80));
+document.addEventListener('fullscreenchange', () => setTimeout(refreshHudMapLayout, 100));
 
 async function fetchAndApplyRoute(origin, destination, alternative=false) {
-  if (!navigator.onLine) throw new Error('İnternet bağlantısı yok.');
+  if (!navigator.onLine) throw new Error(t('noInternetErr'));
   if (state.routeRequestController) state.routeRequestController.abort();
   const controller = new AbortController();
   state.routeRequestController = controller;
-  setStatus(alternative ? 'Alternatif rota hesaplanıyor...' : 'Sürüş rotası hesaplanıyor...');
+  setStatus(alternative ? t('reroutingStatus') : t('routingStatus'));
   const coords = `${origin[1]},${origin[0]};${destination[1]},${destination[0]}`;
   const url = `https://router.project-osrm.org/route/v1/driving/${coords}?overview=full&geometries=geojson&steps=true&alternatives=false`;
   const response = await fetch(url, {signal:controller.signal});
-  if (!response.ok) throw new Error(`Rota sunucusu yanıt vermedi (HTTP ${response.status}).`);
+  if (!response.ok) throw new Error(t('routeServerErr', response.status));
   const data = await response.json();
-  if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error('Bu noktalar arasında sürüş rotası bulunamadı.');
+  if (data.code !== 'Ok' || !data.routes || !data.routes.length) throw new Error(t('routeNotFound'));
   const route = data.routes[0];
   const steps = route.legs?.[0]?.steps || [];
-  if (!steps.length || !route.geometry?.coordinates?.length) throw new Error('Rota talimatları alınamadı.');
+  if (!steps.length || !route.geometry?.coordinates?.length) throw new Error(t('routeStepsErr'));
   state.startCoords = origin;
   state.endCoords = destination;
   state.routeSteps = steps;
@@ -1235,29 +1908,131 @@ async function fetchAndApplyRoute(origin, destination, alternative=false) {
   state.lastStepDistance = Infinity;
   state.spokenKeys = new Set();
   buildRouteProgress();
+  state.lastTotalDistanceMeters = route.distance;
+  state.lastTotalDurationSec = route.duration;
   $('total-dist').textContent = `${(route.distance/1000).toFixed(1)} km`;
-  $('total-time').textContent = `${Math.round(route.duration/60)} dk`;
-  const currentStep = steps[state.currentStepIndex] || steps[0];
-  const first = getManeuverInfo(currentStep.maneuver);
-  updateStepUI(Math.max(0, state.maneuverProgress[state.currentStepIndex] - state.routeProgress));
+  $('total-time').textContent = `${Math.round(route.duration/60)} ${t('minUnit')}`;
+  const idx = state.currentStepIndex;
+  const currentStep = steps[idx] || steps[0];
+  const first = getManeuverInfo(currentStep.maneuver, currentStep, steps[idx + 1], steps[idx - 1]);
+  updateStepUI(Math.max(0, state.maneuverProgress[idx] - state.routeProgress));
   setStatus('');
-  speakTurkish((alternative ? 'Yeni rota oluşturuldu. ' : 'Navigasyon başlatıldı. ') + first.voiceText);
+  speakText((alternative ? t('routeVoiceNew') : t('routeVoiceStart')) + first.voiceText);
 }
-function getManeuverInfo(maneuver={}) {
+function extractRoundaboutMeta(maneuver={}, step=null, nextStep=null, prevStep=null) {
+  const type = maneuver.type || '';
+  const isExitStep = type === 'exit roundabout' || type === 'exit rotary';
+  const entryStep = isExitStep ? (prevStep || step) : step;
+  const exitStep = isExitStep ? step : ((nextStep && (nextStep.maneuver?.type === 'exit roundabout' || nextStep.maneuver?.type === 'exit rotary')) ? nextStep : null);
+  const exitNum = Number(maneuver.exit || (isExitStep ? prevStep?.maneuver?.exit : nextStep?.maneuver?.exit)) || null;
+  const drivingSide = step?.driving_side || (isExitStep ? prevStep?.driving_side : nextStep?.driving_side) || 'right';
+
+  const entryBearing = Number.isFinite(entryStep?.maneuver?.bearing_before)
+    ? entryStep.maneuver.bearing_before
+    : (Number.isFinite(maneuver.bearing_before) ? maneuver.bearing_before : null);
+
+  let exitBearing = null;
+  if (exitStep && Number.isFinite(exitStep.maneuver?.bearing_after)) {
+    exitBearing = exitStep.maneuver.bearing_after;
+  } else if (type === 'roundabout turn' && Number.isFinite(maneuver.bearing_after)) {
+    exitBearing = maneuver.bearing_after;
+  }
+
+  let exitAngleDeg = null;
+  if (Number.isFinite(entryBearing) && Number.isFinite(exitBearing)) {
+    exitAngleDeg = normalizeSignedAngle(exitBearing - entryBearing);
+  } else {
+    const mod = maneuver.modifier || '';
+    if (type === 'roundabout turn' || isExitStep) {
+      if (mod.includes('uturn')) exitAngleDeg = -152;
+      else if (mod.includes('sharp left')) exitAngleDeg = -135;
+      else if (mod.includes('slight left')) exitAngleDeg = -45;
+      else if (mod.includes('left')) exitAngleDeg = -90;
+      else if (mod.includes('sharp right')) exitAngleDeg = 135;
+      else if (mod.includes('slight right')) exitAngleDeg = 45;
+      else if (mod.includes('right')) exitAngleDeg = 90;
+      else if (mod.includes('straight')) exitAngleDeg = 0;
+    }
+    if (exitAngleDeg === null) {
+      if (exitNum === 1) exitAngleDeg = drivingSide === 'left' ? -90 : 90;
+      else if (exitNum === 2) exitAngleDeg = 0;
+      else if (exitNum === 3) exitAngleDeg = drivingSide === 'left' ? 90 : -90;
+      else if (exitNum >= 4) exitAngleDeg = drivingSide === 'left' ? 145 : -145;
+      else exitAngleDeg = 0;
+    }
+  }
+
+  const otherAnglesDeg = [];
+  if (Number.isFinite(entryBearing) && Array.isArray(entryStep?.intersections)) {
+    for (const ix of entryStep.intersections) {
+      if (!Array.isArray(ix.bearings) || !Array.isArray(ix.entry)) continue;
+      for (let j = 0; j < ix.bearings.length; j++) {
+        if (!ix.entry[j] || j === ix.in || j === ix.out) continue;
+        otherAnglesDeg.push(normalizeSignedAngle(ix.bearings[j] - entryBearing));
+      }
+    }
+  }
+
+  return { exitNum, exitAngleDeg, otherAnglesDeg, drivingSide };
+}
+function getManeuverInfo(maneuver={}, step=null, nextStep=null, prevStep=null) {
   const type = maneuver.type || '';
   const mod = maneuver.modifier || '';
-  const exit = maneuver.exit ? `${maneuver.exit}. çıkıştan ` : '';
-  if (type === 'arrive') return {icon:'arrive',voiceText:'Hedefinize ulaştınız.'};
-  if (type === 'roundabout' || type === 'rotary' || type === 'roundabout turn') return {icon:'roundabout',voiceText:`Döner kavşakta ${exit}çıkın.`};
-  if (type === 'merge' || type === 'on ramp' || type === 'off ramp' || type === 'fork') return {icon:mod.includes('left')?'slightLeft':'slightRight',voiceText:'Yol ayrımını takip edin.'};
-  if (mod.includes('uturn')) return {icon:'uturn',voiceText:'U dönüşü yapın.'};
-  if (mod.includes('sharp left')) return {icon:'sharpLeft',voiceText:'Keskin sola dönün.'};
-  if (mod.includes('slight left')) return {icon:'slightLeft',voiceText:'Hafif sola yönelin.'};
-  if (mod.includes('left')) return {icon:'left',voiceText:'Sola dönün.'};
-  if (mod.includes('sharp right')) return {icon:'sharpRight',voiceText:'Keskin sağa dönün.'};
-  if (mod.includes('slight right')) return {icon:'slightRight',voiceText:'Hafif sağa yönelin.'};
-  if (mod.includes('right')) return {icon:'right',voiceText:'Sağa dönün.'};
-  return {icon:'straight',voiceText:'Düz ilerleyin.'};
+  const isDe = state.lang === 'de';
+  if (isRoundaboutType(type)) {
+    const roundaboutMeta = extractRoundaboutMeta(maneuver, step, nextStep, prevStep);
+    const exitNum = roundaboutMeta.exitNum;
+    if (isDe) {
+      const exitDe = exitNum ? `die ${exitNum}. Ausfahrt nehmen` : 'ausfahren';
+      return {
+        icon:'roundabout',
+        roundaboutMeta,
+        voiceText:`Im Kreisverkehr ${exitDe}.`,
+        voice200:`In 200 Metern im Kreisverkehr ${exitDe}.`,
+        voiceNow:`Jetzt im Kreisverkehr ${exitDe}.`
+      };
+    }
+    const exitTr = exitNum ? `${exitNum}. çıkıştan ` : '';
+    return {
+      icon:'roundabout',
+      roundaboutMeta,
+      voiceText:`Döner kavşakta ${exitTr}çıkın.`,
+      voice200:`200 metre sonra döner kavşakta ${exitTr}çıkın.`,
+      voiceNow:`Şimdi döner kavşakta ${exitTr}çıkın.`
+    };
+  }
+  if (isDe) {
+    if (type === 'arrive') return {
+      icon:'arrive',
+      voiceText:'Sie haben Ihr Ziel erreicht.',
+      voice200:'In 200 Metern haben Sie Ihr Ziel erreicht.',
+      voiceNow:'Sie haben Ihr Ziel erreicht.'
+    };
+    if (type === 'merge' || type === 'on ramp' || type === 'off ramp' || type === 'fork') return {
+      icon:mod.includes('left')?'forkLeft':'forkRight',
+      voiceText:'Der Abzweigung folgen.',
+      voice200:'In 200 Metern der Abzweigung folgen.',
+      voiceNow:'Jetzt der Abzweigung folgen.'
+    };
+    if (mod.includes('uturn')) return {icon:'uturn',voiceText:'Bitte wenden.',voice200:'In 200 Metern wenden.',voiceNow:'Jetzt wenden.'};
+    if (mod.includes('sharp left')) return {icon:'sharpLeft',voiceText:'Scharf links abbiegen.',voice200:'In 200 Metern scharf links abbiegen.',voiceNow:'Jetzt scharf links abbiegen.'};
+    if (mod.includes('slight left')) return {icon:'slightLeft',voiceText:'Leicht links abbiegen.',voice200:'In 200 Metern leicht links abbiegen.',voiceNow:'Jetzt leicht links abbiegen.'};
+    if (mod.includes('left')) return {icon:'left',voiceText:'Links abbiegen.',voice200:'In 200 Metern links abbiegen.',voiceNow:'Jetzt links abbiegen.'};
+    if (mod.includes('sharp right')) return {icon:'sharpRight',voiceText:'Scharf rechts abbiegen.',voice200:'In 200 Metern scharf rechts abbiegen.',voiceNow:'Jetzt scharf rechts abbiegen.'};
+    if (mod.includes('slight right')) return {icon:'slightRight',voiceText:'Leicht rechts abbiegen.',voice200:'In 200 Metern leicht rechts abbiegen.',voiceNow:'Jetzt leicht rechts abbiegen.'};
+    if (mod.includes('right')) return {icon:'right',voiceText:'Rechts abbiegen.',voice200:'In 200 Metern rechts abbiegen.',voiceNow:'Jetzt rechts abbiegen.'};
+    return {icon:'straight',voiceText:'Geradeaus weiterfahren.',voice200:'In 200 Metern geradeaus weiterfahren.',voiceNow:'Jetzt geradeaus weiterfahren.'};
+  }
+  if (type === 'arrive') return {icon:'arrive',voiceText:'Hedefinize ulaştınız.',voice200:'200 metre sonra hedefinizdesiniz.',voiceNow:'Hedefinize ulaştınız.'};
+  if (type === 'merge' || type === 'on ramp' || type === 'off ramp' || type === 'fork') return {icon:mod.includes('left')?'forkLeft':'forkRight',voiceText:'Yol ayrımını takip edin.',voice200:'200 metre sonra yol ayrımını takip edin.',voiceNow:'Şimdi yol ayrımını takip edin.'};
+  if (mod.includes('uturn')) return {icon:'uturn',voiceText:'U dönüşü yapın.',voice200:'200 metre sonra U dönüşü yapın.',voiceNow:'Şimdi U dönüşü yapın.'};
+  if (mod.includes('sharp left')) return {icon:'sharpLeft',voiceText:'Keskin sola dönün.',voice200:'200 metre sonra keskin sola dönün.',voiceNow:'Şimdi keskin sola dönün.'};
+  if (mod.includes('slight left')) return {icon:'slightLeft',voiceText:'Hafif sola yönelin.',voice200:'200 metre sonra hafif sola yönelin.',voiceNow:'Şimdi hafif sola yönelin.'};
+  if (mod.includes('left')) return {icon:'left',voiceText:'Sola dönün.',voice200:'200 metre sonra sola dönün.',voiceNow:'Şimdi sola dönün.'};
+  if (mod.includes('sharp right')) return {icon:'sharpRight',voiceText:'Keskin sağa dönün.',voice200:'200 metre sonra keskin sağa dönün.',voiceNow:'Şimdi keskin sağa dönün.'};
+  if (mod.includes('slight right')) return {icon:'slightRight',voiceText:'Hafif sağa yönelin.',voice200:'200 metre sonra hafif sağa yönelin.',voiceNow:'Şimdi hafif sağa yönelin.'};
+  if (mod.includes('right')) return {icon:'right',voiceText:'Sağa dönün.',voice200:'200 metre sonra sağa dönün.',voiceNow:'Şimdi sağa dönün.'};
+  return {icon:'straight',voiceText:'Düz ilerleyin.',voice200:'200 metre sonra düz ilerleyin.',voiceNow:'Şimdi düz ilerleyin.'};
 }
 function formatDistance(meters) {
   if (!Number.isFinite(meters)) return '-- m';
@@ -1265,13 +2040,16 @@ function formatDistance(meters) {
 }
 function updateStepUI(distanceToNext) {
   state.latestDistanceToNext = Number.isFinite(Number(distanceToNext)) ? Math.max(0, Number(distanceToNext)) : null;
-  const step = state.routeSteps[state.currentStepIndex];
+  const idx = state.currentStepIndex;
+  const step = state.routeSteps[idx];
   if (!step) return;
-  const info = getManeuverInfo(step.maneuver);
+  const next = state.routeSteps[idx+1];
+  const prev = state.routeSteps[idx-1];
+  const info = getManeuverInfo(step.maneuver, step, next, prev);
   const text = formatDistance(distanceToNext);
-  $('nav-arrow-container').innerHTML = getSvgHtml(info.icon,'crystal-svg-large');
+  $('nav-arrow-container').innerHTML = getSvgHtml(info.icon,'crystal-svg-large',info.roundaboutMeta);
   $('step-dist').textContent = text;
-  $('hud-main-arrow-container').innerHTML = getSvgHtml(info.icon,'hud-svg-main');
+  $('hud-main-arrow-container').innerHTML = getSvgHtml(info.icon,'hud-svg-main',info.roundaboutMeta);
   $('hud-main-dist').textContent = text;
   const approachDistance = Number.isFinite(Number(distanceToNext)) ? Math.max(0, Number(distanceToNext)) : 1000;
   const approachLevel = approachDistance <= 45 ? 1 : approachDistance <= 100 ? .82 : approachDistance <= 200 ? .62 : approachDistance <= 500 ? .36 : .12;
@@ -1286,11 +2064,20 @@ function updateStepUI(distanceToNext) {
     && info.icon !== 'straight' && info.icon !== 'arrive';
   arrowBox.classList.toggle('turn-signal', blinkOn);
   // OSRM: steps[i].maneuver adımın BAŞINDAKİ manevradır; adım[i].distance ise bu manevradan bir sonrakine olan yoldur.
-  const next = state.routeSteps[state.currentStepIndex+1];
-  if (next) {
-    const nextInfo = getManeuverInfo(next.maneuver);
-    $('hud-next-arrow-container').innerHTML = getSvgHtml(nextInfo.icon,'hud-svg-next');
-    $('hud-next-dist').textContent = formatDistance(step.distance || 0);
+  let previewOffset = 1;
+  if ((step.maneuver?.type === 'roundabout' || step.maneuver?.type === 'rotary')
+      && (next?.maneuver?.type === 'exit roundabout' || next?.maneuver?.type === 'exit rotary')
+      && state.routeSteps[idx+2]) {
+    previewOffset = 2;
+  }
+  const previewStep = state.routeSteps[idx+previewOffset];
+  if (previewStep) {
+    const previewNext = state.routeSteps[idx+previewOffset+1];
+    const previewPrev = state.routeSteps[idx+previewOffset-1];
+    const nextInfo = getManeuverInfo(previewStep.maneuver, previewStep, previewNext, previewPrev);
+    const previewDist = previewOffset === 2 ? ((step.distance || 0) + (next.distance || 0)) : (step.distance || 0);
+    $('hud-next-arrow-container').innerHTML = getSvgHtml(nextInfo.icon,'hud-svg-next',nextInfo.roundaboutMeta);
+    $('hud-next-dist').textContent = formatDistance(previewDist);
   } else {
     $('hud-next-arrow-container').innerHTML = '';
     $('hud-next-dist').textContent = '-- m';
@@ -1344,7 +2131,7 @@ async function fetchRoadSpeedLimit(lat,lon) {
   try {
     const url=`https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
     const response=await fetch(url,{signal:AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined});
-    if(!response.ok) throw new Error('Overpass yanıt vermedi');
+    if(!response.ok) throw new Error('Overpass');
     const data=await response.json();
     let nearest=null,nearestDistance=Infinity;
     for(const way of (data.elements||[])) {
@@ -1359,12 +2146,12 @@ async function fetchRoadSpeedLimit(lat,lon) {
     }
     state.currentRoadSpeedLimit=nearest!==null && nearestDistance<=30 ? parseSpeedLimit(nearest) : '--';
     if($('hud-road-limit')) $('hud-road-limit').textContent=state.currentRoadSpeedLimit;
-    $('page2-limit').textContent=state.currentRoadSpeedLimit==='--'?'Bilinmiyor':`${state.currentRoadSpeedLimit} km/sa`;
+    $('page2-limit').textContent=state.currentRoadSpeedLimit==='--'?t('limitUnknown'):`${state.currentRoadSpeedLimit} ${t('speedUnit')}`;
   } catch(error) {
     console.warn('Hız sınırı alınamadı:',error);
     state.currentRoadSpeedLimit='--';
     if($('hud-road-limit')) $('hud-road-limit').textContent='--';
-    $('page2-limit').textContent='Bilinmiyor';
+    $('page2-limit').textContent=t('limitUnknown');
   }
 }
 const TURN_SIGNAL_DISTANCE = 59;   // m: bu mesafeden itibaren ok sinyal gibi yanıp söner
@@ -1423,19 +2210,19 @@ function advanceManeuver(position) {
   }
   state.currentStepIndex=index;
   const step=steps[index];
-  const info=getManeuverInfo(step.maneuver);
+  const info=getManeuverInfo(step.maneuver, step, steps[index+1], steps[index-1]);
   if(index===lastIdx && step.maneuver?.type==='arrive' && remaining<=30) {
-    speakTurkish('Hedefinize ulaştınız.');
+    speakText(info.voiceNow);
     stopNavigation();
     return;
   }
   const sp=state.spokenKeys;
   if(remaining<=200 && remaining>45 && !sp.has(`${index}_200`)) {
     sp.add(`${index}_200`);
-    speakTurkish(`200 metre sonra ${info.voiceText}`);
+    speakText(info.voice200);
   } else if(remaining<=45 && index<lastIdx && !sp.has(`${index}_now`)) {
     sp.add(`${index}_now`);
-    speakTurkish(`Şimdi ${info.voiceText}`);
+    speakText(info.voiceNow);
   }
   updateStepUI(Math.max(0,remaining));
 }
@@ -1444,53 +2231,54 @@ async function maybeReroute(lat,lon) {
   const now=Date.now();
   if(offRoute>55 && now-state.lastRerouteAt>30000 && !state.isRerouting && state.endCoords) {
     state.isRerouting=true; state.lastRerouteAt=now;
-    speakTurkish('Rotadan ayrıldınız. Yeni rota hesaplanıyor.');
+    speakText(t('rerouteVoice'));
     try { await fetchAndApplyRoute([lat,lon],state.endCoords,true); }
-    catch(error) { setStatus('Yeni rota hesaplanamadı. Güvenli bir yerde durup bağlantıyı kontrol edin.',true); }
+    catch(error) { setStatus(t('rerouteFailed'),true); }
     finally { state.isRerouting=false; }
     return true;
   }
   return false;
 }
 function startLiveTracking() {
-  if(!navigator.geolocation) {setStatus('GPS desteklenmiyor.',true);return;}
+  if(!navigator.geolocation) {setStatus(t('gpsNotSupportedShort'),true);return;}
   if(state.watchId!==null) navigator.geolocation.clearWatch(state.watchId);
   state.watchId=navigator.geolocation.watchPosition(async position=>{
     if(!state.active) return;
-    if(!navigator.onLine) {setStatus('İnternet bağlantısı kesildi.',true);return;}
+    if(!navigator.onLine) {setStatus(t('internetLostShort'),true);return;}
     const lat=position.coords.latitude,lon=position.coords.longitude;
     const speed=getCurrentSpeed(position);
-    $('speed-val').textContent=`${speed} km/sa`;
-    if($('hud-speed')) $('hud-speed').textContent=`Hız: ${speed} km/sa`;
-    updateHudMapPosition(lat,lon);
+    state.lastSpeedKmh = speed;
+    $('speed-val').textContent=`${speed} ${t('speedUnit')}`;
+    if($('hud-speed')) $('hud-speed').textContent=`${t('hudSpeedPrefix')}${speed} ${t('speedUnit')}`;
+    updateHudMapPosition(lat,lon,speed);
 
     const accuracy=position.coords.accuracy || 999;
-    if(accuracy>70) {setStatus('GPS doğruluğu düşük. Konum bekleniyor...',true);return;}
+    if(accuracy>70) {setStatus(t('lowAccuracy'),true);return;}
     const rerouted=await maybeReroute(lat,lon);
     if(rerouted) return;
     advanceManeuver(position);
     state.lastGpsPosition={lat,lon};
   },error=>{
-    const msg=error.code===1?'Konum izni reddedildi.':error.code===2?'GPS konumu alınamıyor.':'GPS zaman aşımı.';
+    const msg=error.code===1?t('gpsWatchErr1'):error.code===2?t('gpsWatchErr2'):t('gpsWatchErr3');
     setStatus(msg,true);
   },{enableHighAccuracy:true,maximumAge:1000,timeout:20000});
 }
 async function startNavigationFlow() {
   if(!checkMobileAndInternet()) return;
-  if(!navigator.geolocation) { setStatus('Bu tarayıcı GPS konum hizmetini desteklemiyor.', true); return; }
+  if(!navigator.geolocation) { setStatus(t('gpsUnsupported'), true); return; }
   $('start-btn').disabled=true;
   try {
-    setStatus('Başlangıç ve hedef konumları doğrulanıyor...');
+    setStatus(t('validatingPoints'));
     const origin=await resolveIfNeeded(state.startCoords,'start-input');
     const destination=await resolveIfNeeded(state.endCoords,'end-input');
-    if(getDistanceMeters(origin[0],origin[1],destination[0],destination[1])<20) throw new Error('Başlangıç ve hedef konumu birbirine çok yakın.');
+    if(getDistanceMeters(origin[0],origin[1],destination[0],destination[1])<20) throw new Error(t('pointsTooClose'));
     await fetchAndApplyRoute(origin,destination,false);
     state.active=true;
     keepScreenAwake();
     switchPage('page2');
     startLiveTracking();
   } catch(error) {
-    if(error.name!=='AbortError') setStatus(error.message || 'Navigasyon başlatılamadı.',true);
+    if(error.name!=='AbortError') setStatus(error.message || t('navStartFailed'),true);
   } finally { $('start-btn').disabled=false; }
 }
 async function enterHudMode() {
@@ -1509,8 +2297,8 @@ function toggleHudMirror(axis='x') {
   const horizontal = grid.classList.contains('mirror-horizontal');
   const vertical = grid.classList.contains('mirror-vertical');
   grid.classList.toggle('mirror-mode', horizontal || vertical);
-  const mode = horizontal && vertical ? 'yatay ve dikey' : horizontal ? 'yatay' : vertical ? 'dikey' : 'normal';
-  setStatus(`HUD görüntü yönü: ${mode}.`);
+  const mode = horizontal && vertical ? t('mirrorBoth') : horizontal ? t('mirrorX') : vertical ? t('mirrorY') : t('mirrorNormal');
+  setStatus(t('mirrorStatus', mode));
 }
 async function toggleFullscreen() {
   try {
@@ -1519,10 +2307,10 @@ async function toggleFullscreen() {
     } else if (document.documentElement.requestFullscreen) {
       await document.documentElement.requestFullscreen();
     } else {
-      setStatus('Bu tarayıcı tam ekran modunu desteklemiyor.', true);
+      setStatus(t('fsUnsupported'), true);
     }
   } catch (error) {
-    setStatus('Tam ekran açılamadı. Chrome menüsünden tam ekranı deneyin.', true);
+    setStatus(t('fsError'), true);
   }
 }
 function returnToHome() {
@@ -1543,11 +2331,16 @@ async function stopNavigation() {
   clearHudMap();
   state.routeSteps=[];state.routeGeometry=[];state.currentStepIndex=0;
   state.lastSpokenKey='';state.spokenKeys=new Set();state.routeCum=null;state.maneuverProgress=null;state.routeProgress=0;state.currentRoadSpeedLimit='--';
+  state.lastTotalDistanceMeters=null;state.lastTotalDurationSec=null;state.lastSpeedKmh=0;
   $('hud-main-arrow-container').classList.remove('turn-signal');
-  $('speed-val').textContent='0 km/sa';if($('hud-speed')) $('hud-speed').textContent='Hız: 0 km/sa';
-  if($('hud-road-limit')) $('hud-road-limit').textContent='--';$('page2-limit').textContent='Bilinmiyor';
+  $('total-dist').textContent='-- km';
+  $('total-time').textContent=`-- ${t('minUnit')}`;
+  $('speed-val').textContent=`0 ${t('speedUnit')}`;
+  if($('hud-speed')) $('hud-speed').textContent=`${t('hudSpeedPrefix')}0 ${t('speedUnit')}`;
+  if($('hud-road-limit')) $('hud-road-limit').textContent='--';
+  $('page2-limit').textContent=t('limitUnknown');
   switchPage('page1');
-  setStatus('Navigasyon durduruldu.');
+  setStatus(t('navStopped'));
 }
 
 // Tarayıcı destekliyorsa kurulum istemini gösterir. Blob manifest/Service Worker tek HTML içinde
@@ -1573,19 +2366,20 @@ async function installPWA() {
     }
     state.deferredPrompt = null;
   } else {
-    setStatus('Chrome sağ üst menüden (⋮) "Ana ekrana ekle" veya "Uygulamayı yükle" seçeneğini kullanın.');
+    setStatus(t('pwaManualInstall'));
   }
 }
 window.addEventListener('appinstalled', () => {
   const btn = $('pwa-install-btn');
   if (btn) btn.style.display = 'none';
-  setStatus('VUnav cihazınıza uygulama olarak yüklendi.');
+  setStatus(t('pwaInstalled'));
 });
 
-setNetworkState();
+applyLanguage(state.lang);
 if(!isSupportedMobile()) {
-  $('lock-title').textContent='Android cihaz gerekli';
-  $('lock-desc').textContent='VUnav Android telefonlarda ve Android tabletlerde çalışır. Android cihazınızdan açın.';
+  state.lockReason = 'android';
+  $('lock-title').textContent=t('lockAndroidTitle');
+  $('lock-desc').textContent=t('lockAndroidDesc');
   $('system-lock-screen').style.display='flex';
 }
 if(!navigator.onLine) checkMobileAndInternet();
