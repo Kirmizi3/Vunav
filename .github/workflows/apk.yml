@@ -1,0 +1,207 @@
+name: APK Yap
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.7'
+
+      - name: Proje olustur
+        run: |
+          set -e
+          bul() {
+            H=$(find . -iname 'vunav.html' | head -n 1)
+            [ -n "$H" ] || H=$(find . -iname 'vunav*.html' ! -iname '*s3*' | sort -V | tail -n 1)
+            [ -n "$H" ] || H=$(find . -name 'index.html' | head -n 1)
+            echo "$H"
+          }
+          HTML=$(bul)
+          if [ -z "$HTML" ]; then
+            find . -iname '*vunav*.zip' -exec unzip -oq {} -d ./_zip \;
+            HTML=$(bul)
+          fi
+          [ -n "$HTML" ] || { echo "::error::VUnav html dosyasi bulunamadi"; exit 1; }
+          echo "Kullanilan dosya: $HTML"
+
+          P=/tmp/app
+          M=$P/app/src/main
+          mkdir -p $M/assets $M/java/com/vunav/app
+          rsync -a --exclude '.*' --exclude '*.zip' --exclude '*.apk' "$(dirname "$HTML")/" $M/assets/
+          cp "$HTML" $M/assets/index.html
+
+          cat > $P/settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+
+          cat > $P/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF
+
+          cat > $P/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.vunav.app'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.vunav.app'
+                  minSdk 26
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
+
+          cat > $M/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.INTERNET"/>
+            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+            <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
+            <application android:label="VUnav" android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+              <activity android:name=".MainActivity" android:exported="true"
+                  android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          EOF
+
+          cat > $M/java/com/vunav/app/MainActivity.java <<'EOF'
+          package com.vunav.app;
+
+          import android.Manifest;
+          import android.app.Activity;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import android.speech.tts.TextToSpeech;
+          import android.view.View;
+          import android.view.WindowManager;
+          import android.webkit.*;
+          import java.io.IOException;
+          import java.util.Locale;
+
+          public class MainActivity extends Activity {
+              static final String HOST = "appassets.androidplatform.net";
+              WebView web;
+              TextToSpeech tts;
+
+              @Override protected void onCreate(Bundle b) {
+                  super.onCreate(b);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  tts = new TextToSpeech(this, status -> {});
+                  web = new WebView(this);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setGeolocationEnabled(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  web.addJavascriptInterface(new Speech(), "AndroidTTS");
+                  web.setWebChromeClient(new WebChromeClient() {
+                      @Override public void onGeolocationPermissionsShowPrompt(String o, GeolocationPermissions.Callback cb) {
+                          cb.invoke(o, true, false);
+                      }
+                  });
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                          if (!HOST.equals(r.getUrl().getHost())) return null;
+                          String path = r.getUrl().getPath().substring(1);
+                          String ext = path.substring(path.lastIndexOf('.') + 1);
+                          String mime = ext.equals("js") ? "text/javascript"
+                                  : MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+                          try {
+                              return new WebResourceResponse(mime == null ? "application/octet-stream" : mime,
+                                      "UTF-8", getAssets().open(path));
+                          } catch (IOException e) {
+                              return null;
+                          }
+                      }
+                  });
+                  setContentView(web);
+                  if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) load();
+                  else requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION,
+                          Manifest.permission.ACCESS_COARSE_LOCATION}, 1);
+              }
+
+              void load() { web.loadUrl("https://" + HOST + "/index.html"); }
+
+              @Override public void onRequestPermissionsResult(int c, String[] p, int[] g) { load(); }
+
+              @Override public void onWindowFocusChanged(boolean focus) {
+                  super.onWindowFocusChanged(focus);
+                  if (focus) getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                          | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION);
+              }
+
+              @Override protected void onDestroy() { tts.shutdown(); super.onDestroy(); }
+
+              class Speech {
+                  @JavascriptInterface public void speak(String text, String lang, float rate) {
+                      tts.setLanguage(Locale.forLanguageTag(lang));
+                      tts.setSpeechRate(rate);
+                      tts.speak(text, TextToSpeech.QUEUE_ADD, null, "vu");
+                  }
+                  @JavascriptInterface public void stop() { tts.stop(); }
+              }
+          }
+          EOF
+
+          cat > $M/assets/vu-bridge.js <<'EOF'
+          (function () {
+            if (!window.AndroidTTS) return;
+            function Utterance(t) {
+              this.text = t || ''; this.lang = 'tr-TR'; this.rate = 1; this.pitch = 1;
+              this.volume = 1; this.voice = null; this.onstart = this.onend = this.onerror = null;
+            }
+            var voices = ['tr-TR', 'de-DE'].map(function (l) {
+              return { name: 'Android ' + l, lang: l, voiceURI: l, localService: true, default: l === 'tr-TR' };
+            });
+            var synth = {
+              speaking: false, pending: false, paused: false, onvoiceschanged: null,
+              speak: function (u) {
+                AndroidTTS.speak(String(u.text), String((u.voice && u.voice.lang) || u.lang || 'tr-TR'), Number(u.rate) || 1);
+                if (u.onstart) u.onstart({});
+                setTimeout(function () { if (u.onend) u.onend({}); }, 600 + String(u.text).length * 70);
+              },
+              cancel: function () { AndroidTTS.stop(); },
+              pause: function () {}, resume: function () {},
+              getVoices: function () { return voices; },
+              addEventListener: function () {}, removeEventListener: function () {}
+            };
+            Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true });
+            window.SpeechSynthesisUtterance = Utterance;
+          })();
+          EOF
+
+          python3 - <<'PY'
+          import re
+          p = '/tmp/app/app/src/main/assets/index.html'
+          s = open(p, encoding='utf-8', errors='replace').read()
+          tag = '<script src="vu-bridge.js"></script>'
+          m = re.search(r'<head(\s[^>]*)?>', s, re.I)
+          s = s[:m.end()] + tag + s[m.end():] if m else tag + s
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+
+      - name: Derle
+        run: gradle -p /tmp/app assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: VUnav-apk
+          path: /tmp/app/app/build/outputs/apk/debug/app-debug.apk
